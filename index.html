@@ -11,141 +11,139 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-/* PLANO (skill frontend-design)
-   Assunto: apostolado e caridade católica, público de todas as idades, tarefa principal = escolher uma iniciativa e agir.
-   Ideia: um vitral. A tela inicial é uma janela de igreja; cada painel de vidro é uma iniciativa. Tocar no painel abre a iniciativa.
-   Cor: chumbo #23203a (as linhas do vitral), vidros rubi #b3243b, esmeralda #1f7a4c, safira #24539e, âmbar #c98a12; fundo pedra fria #eef0f4.
-   Tipo: Alegreya 800 (títulos, caligráfico, de tradição cristã) + Atkinson Hyperlegible (texto, feita para leitura fácil em qualquer idade).
-   Layout: inicial = uma tela, sem rolar: saudação curta à esquerda/topo, janela de 4 painéis (4 colunas no computador, 2x2 no celular), faixa de contato no pé.
-   Detalhe = página própria (#cartinhas etc.), faixa na cor do vidro, primeiro "o que fazer agora", depois passos e informações.
-   Revisão contra o genérico: tirei o destaque de palavra no título, os textos com pontinhos separadores e os cards iguais; o único elemento ousado é o vitral. */
-:root{color-scheme:light dark;--bg:light-dark(#eef0f4,#14161d);--ink:light-dark(#1b1d29,#eceef5);--soft:light-dark(#4b4f62,#b4b8c8);--card:light-dark(#ffffff,#1d2030);--line:light-dark(#cfd3de,#363a4e);--tint:light-dark(#e3e6ee,#262a3b);--lead:#23203a;--vio2:light-dark(#24539e,#7fa6ea);--rose:light-dark(#b3243b,#e0566c);--green:light-dark(#1f7a4c,#5fc893);--wa:#1b8a4b;--ruby:#b3243b;--emerald:#1f7a4c;--sapphire:#24539e;--amber:#c98a12}
+/* PLANO v2 (skill frontend-design)
+   Assunto: apostolado e caridade católica, todas as idades. Tarefa: escolher uma iniciativa e agir.
+   Ideia: o interior de uma igreja ao entardecer. A tela inicial é a parede de pedra com uma fileira de vitrais acesos;
+   cada vitral é uma cena ilustrada da iniciativa (estrela e cartinha, pães e trigo, livro e cruz, óculos), com chumbo, textura de vidro e luz.
+   Ao carregar, os vitrais acendem um a um (único momento de movimento). Tocar num vitral abre a iniciativa.
+   Cor: parede #1b1726 com luz morna; vidros safira, esmeralda, rubi, âmbar, violeta; ouro #f2c14e para a luz. Páginas internas claras para leitura.
+   Tipo: Alegreya (títulos, caligráfica) + Atkinson Hyperlegible (texto de leitura fácil).
+   Layout: inicial = uma tela. Título à esquerda, janelas em arco lado a lado (2x2 no celular), placa de texto sob cada janela.
+   Revisão: troquei o fundo claro chapado e os medalhões brancos (genéricos) por cenas de vitral; o vitral é o único elemento ousado. */
+:root{color-scheme:light dark;--bg:light-dark(#f3f1f6,#14121b);--ink:light-dark(#1b1726,#eeeaf5);--soft:light-dark(#4d4760,#b9b2c9);--card:light-dark(#ffffff,#1e1a29);--line:light-dark(#d9d4e2,#363049);--tint:light-dark(#ebe7f1,#272236);--lead:#1a1524;--wall:#1b1726;--gold:#f2c14e;--vio2:light-dark(#2b4f9a,#8fb0ee);--rose:light-dark(#a8213a,#e3647a);--green:light-dark(#1d6f46,#63c993);--wa:#1b8a4b;--ruby:#a8213a;--emerald:#1d6f46;--sapphire:#24539e;--amber:#c98a12;--violet:#4a2f7a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;margin:0}
 h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--vio2);outline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .gut{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1200px;margin:0 auto}
-/* ---------- inicial ---------- */
-.home{min-height:100svh;display:flex;flex-direction:column;padding-block:clamp(16px,3vh,36px) clamp(12px,2vh,24px)}
-.home .wrap{width:100%;flex:1;display:flex;flex-direction:column;gap:clamp(12px,2.4vh,28px)}
-.top{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 40px;align-items:end}
-.brand{display:flex;align-items:center;gap:10px;font-family:Alegreya,serif;font-weight:800;font-size:20px;grid-column:1/-1}
+.stone{background-color:var(--wall);background-image:radial-gradient(80% 60% at 50% 0%,rgba(242,193,78,.16),transparent 70%),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 72px),repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 1px 140px);color:#f3eefa}
+.brand{display:flex;align-items:center;gap:10px;font-family:Alegreya,serif;font-weight:800;font-size:20px}
 .brand svg{flex:none}
-.top h1{font-size:clamp(30px,4.4vw,52px);font-weight:800}
-.top p{margin:0;font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:30em}
-.window{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;gap:clamp(8px,1.2vw,16px);background:var(--lead);padding:clamp(8px,1.2vw,16px);border-radius:clamp(60px,9vw,140px) clamp(60px,9vw,140px) 18px 18px;min-height:0}
-.pane{position:relative;display:grid;grid-row:span 2;grid-template-rows:subgrid;text-decoration:none;color:#fff;border-radius:clamp(52px,8vw,124px) clamp(52px,8vw,124px) 10px 10px;overflow:hidden;background:var(--g);min-height:0;transition:transform .2s ease}
-.pane:first-child{border-top-right-radius:10px}
-.pane:last-child{border-top-left-radius:10px}
-.pane:nth-child(2),.pane:nth-child(3){border-radius:10px}
-.pane:hover{transform:translateY(-4px)}
-.pane .glass{flex:1;min-height:90px;position:relative;display:grid;place-items:center}
-.pane .glass svg.bgl{position:absolute;inset:0;width:100%;height:100%}
-.pane .medal{position:relative;width:clamp(70px,9vw,120px);aspect-ratio:1;border-radius:50%;background:#fff;border:5px solid var(--lead);display:grid;place-items:center}
-.pane .medal svg{width:62%;height:62%}
-.pane .txt{background:var(--card);color:var(--ink);padding:clamp(12px,1.6vw,20px);border-top:5px solid var(--lead);display:flex;flex-direction:column;gap:6px}
-.pane h2{font-size:clamp(20px,2vw,27px);font-weight:800}
-.pane .hook{margin:0;font-size:16px;color:var(--soft);line-height:1.4}
-.pane .meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-top:auto;padding-top:4px}
-.status{font-size:15px;font-weight:700;border-radius:99px;padding:3px 12px;white-space:nowrap;background:var(--tint);color:var(--ink)}
-.status.urg{background:var(--ruby);color:#fff}
-.go{font-weight:700;font-size:16px;color:var(--g2);white-space:nowrap}
-.pane.soon{--g:#8b8aa0}
-.pane.soon .medal svg{opacity:.75}
-.foothome{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
-.foothome p{margin:0;font-size:17px}
+/* ---------- inicial ---------- */
+.home{min-height:100svh;display:flex;flex-direction:column;padding-block:clamp(16px,3vh,36px) clamp(12px,2.4vh,28px)}
+.home .wrap{width:100%;flex:1;display:flex;flex-direction:column;gap:clamp(12px,2.6vh,30px)}
+.top{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:8px 48px;align-items:end}
+.top .brand{grid-column:1/-1;color:var(--gold)}
+.top h1{font-size:clamp(30px,4.6vw,58px);font-weight:800;color:#fff}
+.top p{margin:0;font-size:clamp(17px,1.5vw,20px);color:#cfc7dd;max-width:30em}
+.window{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto;gap:clamp(10px,1.4vh,18px) clamp(14px,2.4vw,36px);min-height:0}
+.pane{display:grid;grid-row:span 2;grid-template-rows:subgrid;text-decoration:none;color:#fff;min-height:0}
+.win{position:relative;min-height:0;border-radius:999px 999px 6px 6px;border:5px solid var(--lead);box-shadow:0 0 0 6px #3b3448,0 0 0 7px #4d4560,0 18px 50px -10px var(--glow);overflow:hidden;background:#000;transition:transform .25s ease,box-shadow .25s ease}
+.win svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.win::after{content:"";position:absolute;inset:0;background:#0d0a14;animation:lit 1.1s ease forwards;animation-delay:calc(var(--i)*.22s + .15s);pointer-events:none}
+@keyframes lit{to{opacity:0}}
+.pane:hover .win,.pane:focus-visible .win{transform:translateY(-6px);box-shadow:0 0 0 6px #3b3448,0 0 0 7px #4d4560,0 24px 70px -6px var(--glow)}
+.plaque{padding-top:4px;display:flex;flex-direction:column;gap:4px}
+.pane h2{font-size:clamp(21px,2vw,28px);font-weight:800;color:#fff}
+.pane .hook{margin:0;font-size:16px;color:#cfc7dd;line-height:1.4}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:4px}
+.status{font-size:15px;font-weight:700;border-radius:99px;padding:3px 12px;white-space:nowrap;border:1.5px solid rgba(255,255,255,.35);color:#fff}
+.status.urg{background:var(--gold);border-color:var(--gold);color:#241a05}
+.go{font-weight:700;font-size:16px;color:var(--gold);white-space:nowrap}
+.pane.soon .win svg{filter:grayscale(.65) brightness(.8)}
+.pane.soon .status{color:#cfc7dd;border-style:dashed}
+.foothome{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;border-top:1px solid rgba(255,255,255,.12);padding-top:clamp(10px,1.6vh,18px)}
+.foothome p{margin:0;font-size:17px;color:#cfc7dd}
+.btn.b-light{background:transparent;border-color:rgba(255,255,255,.4);color:#fff}
+.btn.b-light:hover{border-color:var(--gold)}
 /* ---------- detalhe ---------- */
 .view{min-height:100svh}
-.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.bar{position:sticky;top:0;z-index:5;background:var(--wall);padding-block:10px;padding-top:calc(10px + env(safe-area-inset-top,0px));color:#fff;border-bottom:1px solid #2e2840}
 .bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.back{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px 8px 12px;border-radius:99px;border:2px solid var(--line);background:var(--card);font:inherit;font-weight:700;font-size:17px;text-decoration:none;color:var(--ink)}
-.back:hover{border-color:var(--vio2)}
+.bar .brand{font-size:18px;color:var(--gold)}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 18px 8px 12px;border-radius:99px;border:2px solid rgba(255,255,255,.3);background:transparent;font:inherit;font-weight:700;font-size:17px;text-decoration:none;color:#fff}
+.back:hover{border-color:var(--gold)}
 .back svg{flex:none}
-.bar .brand{font-size:18px}
-.band{background:var(--g);color:#fff;padding-block:clamp(24px,4vw,48px)}
-.band .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
-.band h1{font-size:clamp(32px,4.6vw,54px);font-weight:800}
-.band p{margin:10px 0 0;font-size:clamp(18px,1.6vw,21px);max-width:36em;color:#fff}
-.band .medal{width:clamp(80px,10vw,130px);aspect-ratio:1;border-radius:50%;background:#fff;border:6px solid var(--lead);display:grid;place-items:center;flex:none}
-.band .medal svg{width:62%;height:62%}
-.v-amber .band,.v-amber .band p{color:#1f1606}
-.body{padding-block:clamp(24px,4vw,48px)}
+.band{padding-block:clamp(24px,4vw,56px) 0;overflow:hidden}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(20px,4vw,64px);align-items:end}
+.band .txtb{padding-bottom:clamp(24px,4vw,56px);align-self:center}
+.band h1{font-size:clamp(34px,5vw,62px);font-weight:800;color:#fff}
+.band p{margin:12px 0 0;font-size:clamp(18px,1.6vw,21px);max-width:34em;color:#ddd6ea}
+.band .where{display:inline-block;margin-bottom:12px;color:var(--gold);font-weight:700;font-size:17px}
+.art{position:relative;height:clamp(260px,34vw,400px);border-radius:999px 999px 0 0;border:6px solid var(--lead);border-bottom:0;box-shadow:0 0 0 7px #3b3448,0 0 90px -10px var(--glow);overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.body{padding-block:clamp(28px,4vw,52px)}
 .body .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .side{position:sticky;top:90px;display:grid;gap:16px}
-.side img{width:100%;border-radius:14px;border:5px solid var(--lead);display:block}
-.side figcaption{font-size:15px;color:var(--soft);margin-top:6px}
+.side img{width:100%;border-radius:12px;display:block;box-shadow:0 0 0 1px var(--line),0 20px 40px -20px rgba(27,23,38,.45)}
+.side figcaption{font-size:15px;color:var(--soft);margin-top:8px}
 .side figure{margin:0}
-.now{background:var(--card);border:2px solid var(--line);border-left:8px solid var(--g);border-radius:14px;padding:18px 20px;margin-bottom:8px}
-.now h2{font-size:26px;margin-bottom:6px}
+.now{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;margin-bottom:8px;box-shadow:0 18px 40px -28px rgba(27,23,38,.5)}
+.now::before{content:"";position:absolute;left:22px;right:22px;top:0;height:5px;border-radius:0 0 4px 4px;background:var(--g)}
+.now h2{font-size:27px;margin-bottom:6px}
 .now p{margin:0 0 4px}
-h3{font-size:25px;margin:30px 0 8px}
+h3{font-size:26px;margin:34px 0 10px;display:flex;align-items:center;gap:12px}
+h3::after{content:"";flex:1;height:1px;background:var(--line)}
 .lead{font-size:19px}
 .count{display:flex;gap:16px;align-items:center;margin:14px 0 4px}
-.count .num{flex:none;font-family:Alegreya,serif;font-weight:800;font-size:46px;line-height:1;color:var(--rose);white-space:nowrap}
+.count .num{flex:none;font-family:Alegreya,serif;font-weight:800;font-size:48px;line-height:1;color:var(--rose);white-space:nowrap}
 .count p{margin:0}
 .steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
-.steps li{counter-increment:s;position:relative;padding:3px 0 14px 52px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--lead);color:#fff;font-weight:700;display:grid;place-items:center;font-size:17px}
-.steps li:not(:last-child)::after{content:"";position:absolute;left:17px;top:40px;bottom:2px;width:2px;background:var(--line)}
+.steps li{counter-increment:s;position:relative;padding:3px 0 16px 54px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--wall);color:var(--gold);font-family:Alegreya,serif;font-weight:800;display:grid;place-items:center;font-size:20px}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:42px;bottom:2px;width:2px;background:var(--line)}
 .facts{display:grid;gap:10px;margin:12px 0}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;font-size:17px}
 .fact b{display:block;font-size:15px;color:var(--soft)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;text-align:center}
-.b-main{background:var(--rose);color:#fff}
+.b-main{background:var(--rose);color:#fff;box-shadow:0 8px 20px -10px var(--rose)}
 .b-main:hover{filter:brightness(1.08)}
 .b-wa{background:var(--wa);color:#fff}
 .b-ghost{background:var(--card);border-color:var(--line);color:var(--ink)}
 .b-ghost:hover{border-color:var(--vio2)}
-.pix{background:var(--card);border:2px dashed var(--green);border-radius:14px;padding:16px 18px;margin:12px 0}
-.pix .key{font-family:Alegreya,serif;font-weight:800;font-size:clamp(24px,6vw,34px);white-space:nowrap;color:var(--green)}
+.pix{background:var(--tint);border-radius:14px;padding:16px 18px;margin:12px 0}
+.pix .key{font-family:Alegreya,serif;font-weight:800;font-size:clamp(24px,6vw,36px);white-space:nowrap;color:var(--green)}
 .pix p{margin:2px 0 10px;font-size:16px;color:var(--soft)}
 .items{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:10px 0}
 .items li{background:var(--tint);border-radius:99px;padding:6px 14px;font-size:16px}
 .addr{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--amber);border-radius:12px;padding:14px 18px;font-style:normal;line-height:1.55}
 .note{font-size:16px;color:var(--soft)}
 .links{display:grid;gap:10px;margin:12px 0}
-.lnk{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none}
+.lnk{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none}
 .lnk:hover{border-color:var(--vio2)}
 .lnk b{display:block}
 .lnk span{font-size:16px;color:var(--soft)}
 .lnk i{flex:none;font-style:normal;font-weight:700;color:var(--vio2);white-space:nowrap}
-.coupon{font-family:Alegreya,serif;background:var(--amber);color:#1f1606;border-radius:6px;padding:0 8px;font-weight:800;white-space:nowrap}
-.next{border-top:1px solid var(--line);padding-block:28px}
+.coupon{font-family:Alegreya,serif;background:var(--gold);color:#241a05;border-radius:6px;padding:0 8px;font-weight:800;white-space:nowrap}
+.next{padding-block:28px}
 .next .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
-.next p{margin:0}
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--lead);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;font-size:16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:calc(100vw - 32px);text-align:center}
+.next p{margin:0;color:#ddd6ea}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--wall);color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;font-size:16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:calc(100vw - 32px);text-align:center}
 .toast.on{opacity:1}
-.view:not([hidden]){animation:in .35s ease}
-@keyframes in{from{opacity:0;transform:translateY(10px)}}
-@media (prefers-reduced-motion:reduce){.view:not([hidden]){animation:none}.pane{transition:none}html{scroll-behavior:auto}}
+.view:not([hidden]):not(.home){animation:in .35s ease}
+@keyframes in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.view:not([hidden]){animation:none}.win::after{animation:none;opacity:0}.win{transition:none}html{scroll-behavior:auto}}
 @media(max-width:1000px){.pane .hook{display:none}}
-@media(max-width:860px){.body .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.side img{max-height:34svh;object-fit:cover;object-position:top}}
+@media(max-width:860px){.body .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static;order:-1}.side img{max-height:34svh;object-fit:cover;object-position:top}.band .wrap{grid-template-columns:minmax(0,1fr) minmax(0,220px)}}
 @media(max-width:760px){
  .top{grid-template-columns:minmax(0,1fr)}
- .window{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto minmax(0,1fr) auto;border-radius:70px 70px 14px 14px}
- .pane,.pane:nth-child(2),.pane:nth-child(3){border-radius:8px}
- .pane:first-child{border-radius:62px 8px 8px 8px}
- .pane:nth-child(2){border-radius:8px 62px 8px 8px}
- .pane .txt{padding:10px 12px;gap:4px}
+ .window{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr) auto minmax(0,1fr) auto;gap:8px 16px}
+ .win{border-width:4px;box-shadow:0 0 0 4px #3b3448,0 10px 30px -10px var(--glow)}
  .pane .go{display:none}
- .band .wrap{grid-template-columns:minmax(0,1fr)}
- .band .medal{display:none}
  .home{padding-block:14px 12px}
  .top p{font-size:16px;line-height:1.45}
- .pane .glass{min-height:56px}
- .pane .medal{width:58px;border-width:4px}
  .foothome p{font-size:16px}
  .foothome .btn{min-height:44px;padding:6px 16px;font-size:16px}
 }
-@media(max-width:760px) and (max-height:700px){.top p{display:none}.pane .glass{min-height:44px}.pane .medal{width:48px}}
+@media(max-width:560px){.bar .brand{display:none}.count{flex-direction:column;align-items:flex-start;gap:6px}.band .wrap{grid-template-columns:minmax(0,1fr)}.band .txtb{padding-bottom:20px}.art{height:180px;order:-1;margin-inline:auto;width:min(100%,300px)}.band .wrap{align-items:stretch}}
+@media(max-width:760px) and (max-height:700px){.top p{display:none}}
 @media(max-width:760px) and (max-height:600px){.foothome p{display:none}.top h1{font-size:26px}}
-@media(max-width:560px){.bar .brand{display:none}.count{flex-direction:column;align-items:flex-start;gap:6px}}
-@media(max-width:380px){.pane h2{font-size:18px}.status{font-size:14px;padding:2px 10px}}
+@media(max-width:380px){.pane h2{font-size:19px}.status{font-size:14px;padding:2px 10px}}
 .c-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--tint);border-radius:14px;padding:5px;margin-bottom:18px}
 .seg button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:10px;padding:10px 8px;min-height:48px;background:transparent;color:var(--soft);cursor:pointer;line-height:1.25}
@@ -182,17 +180,17 @@ img{max-width:100%}
 <body>
 
 <!-- ============ TELA INICIAL ============ -->
-<section class="home gut view" id="v-home">
+<section class="home gut view stone" id="v-home">
   <div class="wrap">
     <div class="top">
-      <div class="brand"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2v20M5 8h14" stroke="var(--ruby)" stroke-width="2.8" stroke-linecap="round"/></svg>Apostolado Cotidiano</div>
+      <div class="brand"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2v20M5 8h14" stroke="var(--gold)" stroke-width="2.8" stroke-linecap="round"/></svg>Apostolado Cotidiano</div>
       <h1>Onde você quer ajudar hoje?</h1>
       <p>Iniciativas de apostolado e caridade que precisam de apoio agora. Toque em uma para ver como ajudar.</p>
     </div>
     <nav class="window" id="window" aria-label="Iniciativas"></nav>
     <div class="foothome">
       <p>Conhece outra iniciativa que precisa de ajuda?</p>
-      <a class="btn b-ghost" href="#contato">Fale com a gente</a>
+      <a class="btn b-light" href="#contato">Fale com a gente</a>
     </div>
   </div>
 </section>
@@ -200,7 +198,7 @@ img{max-width:100%}
 <!-- ============ CARTINHAS ============ -->
 <article class="view" id="v-cartinhas" hidden style="--g:var(--ruby)">
   <div class="bar gut"><div class="wrap"><a class="back" href="#"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Todas as iniciativas</a><span class="brand">Apostolado Cotidiano</span></div></div>
-  <header class="band gut"><div class="wrap"><div><h1>Cartinhas de Natal</h1><p>As crianças do Educandário São Luiz, em Porto Alegre, escreveram cartinhas com seus desejos de Natal. Você pode realizar um deles.</p></div><div class="medal" data-icon="letter"></div></div></header>
+  <header class="band gut stone"><div class="wrap"><div class="txtb"><span class="where">Porto Alegre</span><h1>Cartinhas de Natal</h1><p>As crianças do Educandário São Luiz, em Porto Alegre, escreveram cartinhas com seus desejos de Natal. Você pode realizar um deles.</p></div><div class="art" data-art="cartinhas"></div></div></header>
   <div class="body gut"><div class="wrap">
     <div>
       <div class="now">
@@ -229,13 +227,13 @@ img{max-width:100%}
     </div>
     <aside class="side"><figure><img src="img/educandario.jpg" alt="Página da campanha de cartinhas de Natal do Educandário São Luiz"><figcaption>A página da campanha, onde você escolhe a cartinha.</figcaption></figure></aside>
   </div></div>
-  <div class="next gut"><div class="wrap"><p>Quer ajudar de outro jeito?</p><a class="btn b-ghost" href="#">Ver todas as iniciativas</a></div></div>
+  <div class="next gut stone"><div class="wrap"><p>Quer ajudar de outro jeito?</p><a class="btn b-light" href="#">Ver todas as iniciativas</a></div></div>
 </article>
 
 <!-- ============ CESTAS ============ -->
 <article class="view" id="v-cestas" hidden style="--g:var(--emerald)">
   <div class="bar gut"><div class="wrap"><a class="back" href="#"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Todas as iniciativas</a><span class="brand">Apostolado Cotidiano</span></div></div>
-  <header class="band gut"><div class="wrap"><div><h1>Cestas básicas</h1><p>A Casa da Vovó e Netinhos, na Zona Norte de Porto Alegre, precisa de ajuda para montar cestas básicas para as famílias que atende.</p></div><div class="medal" data-icon="basket"></div></div></header>
+  <header class="band gut stone"><div class="wrap"><div class="txtb"><span class="where">Porto Alegre, Zona Norte</span><h1>Cestas básicas</h1><p>A Casa da Vovó e Netinhos, na Zona Norte de Porto Alegre, precisa de ajuda para montar cestas básicas para as famílias que atende.</p></div><div class="art" data-art="cestas"></div></div></header>
   <div class="body gut"><div class="wrap">
     <div>
       <div class="now">
@@ -262,13 +260,13 @@ img{max-width:100%}
     </div>
     <aside class="side"><figure><img src="img/casa-vovo.jpg" alt="Cartaz da campanha de cestas básicas da Casa da Vovó e Netinhos"><figcaption>Cartaz oficial da campanha.</figcaption></figure></aside>
   </div></div>
-  <div class="next gut"><div class="wrap"><p>Quer ajudar de outro jeito?</p><a class="btn b-ghost" href="#">Ver todas as iniciativas</a></div></div>
+  <div class="next gut stone"><div class="wrap"><p>Quer ajudar de outro jeito?</p><a class="btn b-light" href="#">Ver todas as iniciativas</a></div></div>
 </article>
 
 <!-- ============ LIVROS ============ -->
 <article class="view" id="v-livros" hidden style="--g:var(--sapphire)">
   <div class="bar gut"><div class="wrap"><a class="back" href="#"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Todas as iniciativas</a><span class="brand">Apostolado Cotidiano</span></div></div>
-  <header class="band gut"><div class="wrap"><div><h1>Livros para os presídios</h1><p>O Pe. Danton leva livros católicos aos presos de Charqueadas. Falta acervo para atender a todos que querem ler.</p></div><div class="medal" data-icon="book"></div></div></header>
+  <header class="band gut stone"><div class="wrap"><div class="txtb"><span class="where">Charqueadas, RS</span><h1>Livros para os presídios</h1><p>O Pe. Danton leva livros católicos aos presos de Charqueadas. Falta acervo para atender a todos que querem ler.</p></div><div class="art" data-art="livros"></div></div></header>
   <div class="body gut"><div class="wrap">
     <div>
       <div class="now">
@@ -295,26 +293,26 @@ img{max-width:100%}
     </div>
     <aside class="side"><figure><img src="img/pe-danton-livros.jpg" alt="Pe. Danton com livros doados sobre uma mesa"><figcaption>Pe. Danton com parte dos livros já doados.</figcaption></figure></aside>
   </div></div>
-  <div class="next gut"><div class="wrap"><p>Quer ajudar de outro jeito?</p><a class="btn b-ghost" href="#">Ver todas as iniciativas</a></div></div>
+  <div class="next gut stone"><div class="wrap"><p>Quer ajudar de outro jeito?</p><a class="btn b-light" href="#">Ver todas as iniciativas</a></div></div>
 </article>
 
 <!-- ============ OCULOS ============ -->
 <article class="view v-amber" id="v-oculos" hidden style="--g:var(--amber)">
   <div class="bar gut"><div class="wrap"><a class="back" href="#"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Todas as iniciativas</a><span class="brand">Apostolado Cotidiano</span></div></div>
-  <header class="band gut"><div class="wrap"><div><h1>Armações de óculos</h1><p>Muitos presos de Charqueadas não conseguem ler por falta de óculos. Em breve, esta campanha do Pe. Danton estará aberta.</p></div><div class="medal" data-icon="glasses"></div></div></header>
+  <header class="band gut stone"><div class="wrap"><div class="txtb"><span class="where">Charqueadas, RS</span><h1>Armações de óculos</h1><p>Muitos presos de Charqueadas não conseguem ler por falta de óculos. Em breve, esta campanha do Pe. Danton estará aberta.</p></div><div class="art" data-art="oculos"></div></div></header>
   <div class="body gut"><div class="wrap">
     <div>
       <div class="now"><h2>Em breve</h2><p>Os detalhes de como doar armações serão publicados aqui. Enquanto isso, você pode ajudar com livros, que estão em extrema necessidade.</p><div class="btns"><a class="btn b-main" href="#livros">Ver a campanha de livros</a></div></div>
     </div>
     <aside class="side"></aside>
   </div></div>
-  <div class="next gut"><div class="wrap"><p>Quer ajudar de outro jeito?</p><a class="btn b-ghost" href="#">Ver todas as iniciativas</a></div></div>
+  <div class="next gut stone"><div class="wrap"><p>Quer ajudar de outro jeito?</p><a class="btn b-light" href="#">Ver todas as iniciativas</a></div></div>
 </article>
 
 <!-- ============ CONTATO ============ -->
-<article class="view" id="v-contato" hidden style="--g:var(--lead)">
+<article class="view" id="v-contato" hidden style="--g:var(--violet)">
   <div class="bar gut"><div class="wrap"><a class="back" href="#"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Todas as iniciativas</a><span class="brand">Apostolado Cotidiano</span></div></div>
-  <header class="band gut"><div class="wrap"><div><h1>Fale com a gente</h1><p>Mande uma crítica, um elogio, uma dúvida ou sugestão, ou indique uma iniciativa apostólica que está precisando de ajuda.</p></div><div class="medal" data-icon="dove"></div></div></header>
+  <header class="band gut stone"><div class="wrap"><div class="txtb"><h1>Fale com a gente</h1><p>Mande uma crítica, um elogio, uma dúvida ou sugestão, ou indique uma iniciativa apostólica que está precisando de ajuda.</p></div><div class="art" data-art="contato"></div></div></header>
   <div class="body gut contato"><div class="wrap">
     <div><div class="c-card">
       <div class="seg" role="tablist" aria-label="Tipo de mensagem">
@@ -377,7 +375,59 @@ const ICON={
  glasses:'<circle cx="18" cy="36" r="10"/><circle cx="46" cy="36" r="10"/><path d="M28 34c2-3 6-3 8 0M8 34L4 22M56 34l4-12"/>',
  dove:'<path d="M10 14h44a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H26l-10 9v-9h-6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z"/><path d="M32 26c-3-4-9-2-8 2 1 3 8 7 8 7s7-4 8-7c1-4-5-6-8-2z" fill="var(--ruby)" stroke="none"/>'};
 const svgIcon=k=>`<svg viewBox="0 0 64 64" fill="none" stroke="#23203a" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-document.querySelectorAll('[data-icon]').forEach(e=>e.innerHTML=svgIcon(e.dataset.icon));
+const PAL={
+ cartinhas:{bg:['#1d3a78','#24489a','#16306a','#2c55ad','#1a2f5e','#3b2a78'],glow:'rgba(242,193,78,.55)',c:'#a8213a'},
+ cestas:{bg:['#1d6f46','#186a41','#2a8a57','#135c37','#3a9a63','#0f4f2f'],glow:'rgba(99,201,147,.5)',c:'#1d6f46'},
+ livros:{bg:['#24539e','#1c4588','#2e63b5','#183a75','#3a70c2','#122d5e'],glow:'rgba(120,170,240,.55)',c:'#24539e'},
+ oculos:{bg:['#c98a12','#b37a0c','#d99a25','#a56d08','#e0a93b','#8f5d06'],glow:'rgba(201,138,18,.35)',c:'#c98a12'},
+ contato:{bg:['#4a2f7a','#3b2566','#5a3a8e','#2f1d55','#6a48a0','#24163f'],glow:'rgba(170,140,230,.5)',c:'#4a2f7a'}};
+let uid=0;
+const art=k=>{
+ const P=PAL[k];const id='a'+(uid++);let s=k.length*977+uid*31;const r=()=>(s=s*16807%2147483647)/2147483647;
+ const W=200,H=260,cols=4,rows=5,pts=[];
+ for(let y=0;y<=rows;y++){pts.push([]);for(let x=0;x<=cols;x++){const jx=(x>0&&x<cols)?(r()-.5)*28:0,jy=(y>0&&y<rows)?(r()-.5)*28:0;pts[y].push([x*W/cols+jx,y*H/rows+jy])}}
+ let bg='';for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const a=pts[y][x],b=pts[y][x+1],c=pts[y+1][x+1],d=pts[y+1][x];const f=()=>P.bg[Math.floor(r()*P.bg.length)];
+  if(r()>.5){bg+=`<polygon points="${a} ${b} ${c}" fill="${f()}"/><polygon points="${a} ${c} ${d}" fill="${f()}"/>`}else{bg+=`<polygon points="${a} ${b} ${d}" fill="${f()}"/><polygon points="${b} ${c} ${d}" fill="${f()}"/>`}}
+ const rays=(cx,cy,n,R,c1,c2,o1=.55,o2=.3)=>{let g='<g stroke-width="1.3">';for(let i=0;i<n;i++){const a1=i/n*Math.PI*2,a2=(i+.5)/n*Math.PI*2;g+=`<polygon points="${cx},${cy} ${(cx+Math.cos(a1)*R).toFixed(1)},${(cy+Math.sin(a1)*R).toFixed(1)} ${(cx+Math.cos(a2)*R).toFixed(1)},${(cy+Math.sin(a2)*R).toFixed(1)}" fill="${i%2?c2:c1}" fill-opacity="${i%2?o2:o1}"/>`}return g+'</g>'};
+ const star=(cx,cy,R,ri,n=8)=>{let p=[];for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2-Math.PI/2,rr=i%2?ri:R;p.push((cx+Math.cos(a)*rr).toFixed(1)+','+(cy+Math.sin(a)*rr).toFixed(1))}return p.join(' ')};
+ let sub='';
+ if(k==='cartinhas'){
+  sub=rays(100,72,16,150,'#f7e3a1','#f3c95c')
+  +[[34,34],[166,30],[26,118],[174,112],[150,62]].map(([x,y])=>`<polygon points="${star(x,y,7,2.5,4)}" fill="#fff3c4"/>`).join('')
+  +`<polygon points="${star(100,72,36,12)}" fill="url(#g${id})"/>`
+  +`<rect x="44" y="150" width="112" height="74" rx="3" fill="#f4ead6"/><path d="M44 152 L100 194 L156 152" fill="#e9dcc2"/><path d="M44 224 L88 186 M156 224 L112 186" fill="none"/>`
+  +`<path d="M100 186c-4-6-14-3-12 3 1 5 12 11 12 11s11-6 12-11c2-6-8-9-12-3z" fill="#a8213a"/>`;
+ }else if(k==='cestas'){
+  sub=rays(100,92,14,150,'#f6d77a','#e9c25a',.45,.22)+`<circle cx="100" cy="92" r="40" fill="#f6d77a"/>`
+  +[[64,176,52,74,-12],[78,172,74,70,-4],[136,176,148,74,12],[122,172,126,70,4]].map(([x1,y1,x2,y2])=>{let g=`<path d="M${x1} ${y1} L${x2} ${y2}" fill="none" stroke-width="3"/>`;for(let t=.55;t<1;t+=.11){const x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;g+=`<ellipse cx="${(x-5).toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="8" fill="#f2c14e" transform="rotate(-25 ${(x-5).toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${(x+5).toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="8" fill="#e8b23a" transform="rotate(25 ${(x+5).toFixed(1)} ${y.toFixed(1)})"/>`}return g}).join('')
+  +`<path d="M58 170 Q100 108 142 170" fill="none" stroke-width="10"/><path d="M58 170 Q100 108 142 170" fill="none" stroke="#c98a3a" stroke-width="5"/>`
+  +`<ellipse cx="84" cy="166" rx="28" ry="15" fill="#e0a85a"/><ellipse cx="118" cy="162" rx="26" ry="14" fill="#d1913f"/><path d="M74 160l6 10M86 158l6 10M110 156l6 10M122 155l6 10" fill="none" stroke-width="2.5"/>`
+  +`<path d="M36 172 H164 L150 238 H50 Z" fill="#a8652a"/><path d="M40 192 H160 M44 214 H156" fill="none" stroke-width="3"/><path d="M76 172 L72 238 M100 172 V238 M124 172 L128 238" fill="none" stroke-width="3"/>`;
+ }else if(k==='livros'){
+  sub=rays(100,78,18,160,'#f7e3a1','#f3c95c',.5,.25)
+  +`<path d="M93 30 H107 V58 H128 V72 H107 V128 H93 V72 H72 V58 H93 Z" fill="url(#g${id})"/>`
+  +`<path d="M100 170 Q68 150 30 160 V226 Q68 216 100 236 Z" fill="#f6efe0"/><path d="M100 170 Q132 150 170 160 V226 Q132 216 100 236 Z" fill="#ece2cc"/>`
+  +`<path d="M42 176 Q68 168 90 180 M42 192 Q68 184 90 196 M42 208 Q68 200 90 212 M110 180 Q132 168 158 176 M110 196 Q132 184 158 192 M110 212 Q132 200 158 208" fill="none" stroke-width="2"/>`;
+ }else if(k==='oculos'){
+  sub=rays(100,80,12,150,'#fff1c9','#f7dc8f',.45,.2)
+  +`<path d="M100 58 C108 70 108 82 100 88 C92 82 92 70 100 58Z" fill="#fff3c4"/><rect x="93" y="88" width="14" height="34" fill="#f4ead6"/>`
+  +`<circle cx="66" cy="168" r="32" fill="#cfe6f5" fill-opacity=".92"/><circle cx="134" cy="168" r="32" fill="#cfe6f5" fill-opacity=".92"/>`
+  +`<path d="M98 164 Q100 156 102 164" fill="none" stroke-width="6"/><path d="M34 160 L16 140 M166 160 L184 140" fill="none" stroke-width="6"/>`
+  +`<path d="M52 154 Q60 146 70 148 M120 154 Q128 146 138 148" fill="none" stroke="#fff" stroke-width="3"/>`;
+ }else{
+  sub=rays(100,90,14,150,'#e6dcff','#cdb8f5',.4,.2)
+  +`<path d="M44 150 Q80 112 128 120 L168 98 L152 128 Q164 160 118 176 Q78 186 44 150 Z" fill="#f7f4ff"/><path d="M92 128 Q102 74 146 60 Q136 110 116 134 Z" fill="#e6defa"/><circle cx="150" cy="112" r="3" fill="#1a1524" stroke="none"/>`
+  +`<path d="M160 124 Q178 140 186 162" fill="none" stroke-width="3"/>`+[[170,134,30],[178,148,50],[184,162,70]].map(([x,y,a])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="9" fill="#63c993" transform="rotate(${a} ${x} ${y})"/>`).join('');
+ }
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset="1" stop-color="#e0a526"/></linearGradient>
+<radialGradient id="l${id}" cx=".5" cy=".18" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+<filter id="n${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="${uid}"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .11 0"/></filter></defs>
+<g stroke="#1a1524" stroke-width="2.6" stroke-linejoin="round">${bg}</g>
+<g stroke="#1a1524" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">${sub}</g>
+<rect width="${W}" height="${H}" fill="url(#l${id})"/><rect width="${W}" height="${H}" filter="url(#n${id})"/>
+</svg>`};
+document.querySelectorAll('[data-art]').forEach(e=>{e.innerHTML=art(e.dataset.art);e.style.setProperty('--glow',PAL[e.dataset.art].glow)});
 // prazo
 const deadline=new Date('2026-12-04T16:50:00-03:00'),now=new Date();
 const day=x=>Date.UTC(x.getFullYear(),x.getMonth(),x.getDate());
@@ -394,12 +444,7 @@ const P=[
  {id:'cestas',t:'Cestas básicas',h:'Ajude a Casa da Vovó e Netinhos a alimentar famílias com um PIX.',s:'Aberta',c:'#1f7a4c',c2:'var(--green)',i:'basket'},
  {id:'livros',t:'Livros nos presídios',h:'Doe livros católicos para os presos de Charqueadas.',s:'Aberta',c:'#24539e',c2:'var(--vio2)',i:'book'},
  {id:'oculos',t:'Armações de óculos',h:'Para que os presos possam ler. Campanha em preparação.',s:'Em breve',c:'#c98a12',c2:'var(--soft)',i:'glasses',soon:true}];
-let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const glass=c=>{let g='';const n=9,a0=rnd()*6;const pts=[];for(let k=0;k<=n;k++){const a=a0+k/n*Math.PI*2;pts.push([50+Math.cos(a)*90,50+Math.sin(a)*90])}
- for(let k=0;k<n;k++){const sh=rnd();g+=`<polygon points="50,50 ${pts[k]} ${pts[k+1]}" fill="${sh>.5?'#fff':'#000'}" fill-opacity="${(.04+rnd()*.16).toFixed(2)}"/>`;g+=`<line x1="50" y1="50" x2="${pts[k][0].toFixed(1)}" y2="${pts[k][1].toFixed(1)}"/>`}
- g+=`<circle cx="50" cy="50" r="34" fill="none"/>`;
- return `<svg class="bgl" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="100" fill="${c}"/><g stroke="#23203a" stroke-width="3" vector-effect="non-scaling-stroke">${g.replace(/<(line|circle)/g,'<$1 vector-effect="non-scaling-stroke"')}</g></svg>`};
-document.getElementById('window').innerHTML=P.map(p=>`<a class="pane${p.soon?' soon':''}" href="#${p.id}" style="--g:${p.c};--g2:${p.c2}"><div class="glass">${glass(p.soon?'#8b8aa0':p.c)}<div class="medal">${svgIcon(p.i)}</div></div><div class="txt"><h2>${p.t}</h2><p class="hook">${p.h}</p><div class="meta"><span class="status${p.u?' urg':''}">${p.s}</span><span class="go">Ver como ajudar</span></div></div></a>`).join('');
+document.getElementById('window').innerHTML=P.map((p,i)=>`<a class="pane${p.soon?' soon':''}" href="#${p.id}" style="--glow:${PAL[p.id].glow};--i:${i}"><div class="win">${art(p.id)}</div><div class="plaque"><h2>${p.t}</h2><p class="hook">${p.h}</p><div class="meta"><span class="status${p.u?' urg':''}">${p.s}</span><span class="go">Ver como ajudar</span></div></div></a>`).join('');
 // rotas
 const views=[...document.querySelectorAll('.view')];
 const route=()=>{let id=location.hash.slice(1);if(!document.getElementById('v-'+id))id='home';
