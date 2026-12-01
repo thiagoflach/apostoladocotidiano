@@ -98,6 +98,37 @@ h3{font-size:22px;margin:26px 0 6px}
 .foot h2{color:#fff;font-size:clamp(28px,4vw,40px);margin-bottom:10px}
 .foot .btns{justify-content:center}
 @media(max-width:860px){.hero .wrap,.ini .wrap{grid-template-columns:minmax(0,1fr)}.ini:nth-of-type(odd) .media{order:0}.media{position:static;max-width:560px}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.wreath{max-width:460px;margin:0 auto}}
+.contato{background:var(--tint)}
+.contato .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.contato h2{font-size:clamp(30px,4.2vw,44px);font-weight:800;margin-bottom:14px}
+.c-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--tint);border-radius:14px;padding:5px;margin-bottom:18px}
+.seg button{font:inherit;font-size:15px;font-weight:800;border:0;border-radius:10px;padding:10px 8px;min-height:48px;background:transparent;color:var(--soft);cursor:pointer;line-height:1.25}
+.seg button[aria-selected=true]{background:var(--vio2);color:#fff}
+.fld{display:block;margin-bottom:16px}
+.fld>span{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px}
+.fld input:focus,.fld textarea:focus,.ed:focus{outline:2px solid var(--vio2);outline-offset:1px;border-color:transparent}
+.fld .bad,.rte.bad{border-color:var(--rose)!important}
+.rte{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.tb{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-bottom:1px solid var(--line);background:var(--card)}
+.tb button{font:inherit;font-size:14px;min-height:36px;min-width:36px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tb button:hover{border-color:var(--vio2)}
+.ed{min-height:200px;max-height:480px;overflow:auto;padding:12px 14px;font-size:16px;overflow-wrap:anywhere}
+.ed:empty::before{content:attr(data-ph);color:var(--soft)}
+.ed img{max-width:100%;height:auto;border-radius:8px;display:block;margin:8px 0}
+.ed h3{font-size:20px;margin:10px 0 4px}
+.drop{display:flex;align-items:center;justify-content:center;min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:10px;text-align:center;font-weight:700;color:var(--soft);cursor:pointer}
+.drop:hover{border-color:var(--vio2);color:var(--ink)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.att{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.att li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--tint);border-radius:10px;padding:6px 6px 6px 12px;font-size:14px}
+.att li span{overflow-wrap:anywhere}
+.att button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--rose);font-weight:800;cursor:pointer;padding:6px 8px}
+.hp{position:absolute;left:-9999px}
+.err{color:var(--rose);font-weight:700;font-size:15px}
+.sent h3{margin-top:0;color:var(--green)}
+@media(max-width:860px){.contato .wrap{grid-template-columns:minmax(0,1fr)}}
 img{max-width:100%}
 [hidden]{display:none!important}
 </style>
@@ -224,6 +255,61 @@ img{max-width:100%}
     <p>Muitos presos não conseguem ler por falta de óculos. Em breve vamos publicar aqui como doar armações. Fique de olho nesta página!</p>
   </div>
 </section>
+<section class="band contato" id="contato">
+  <div class="wrap">
+    <div class="c-intro">
+      <h2>Fale com a gente</h2>
+      <p class="lead">Tem uma crítica, um elogio, uma dúvida ou sugestão? Conhece uma iniciativa apostólica que está precisando de ajuda? Escreva para nós. Toda mensagem é lida com carinho.</p>
+      <p class="note">Campos com * são obrigatórios.</p>
+    </div>
+    <div class="c-card">
+      <div class="seg" role="tablist" aria-label="Tipo de mensagem">
+        <button type="button" role="tab" id="tab-msg" aria-selected="true" data-mode="msg">Críticas, elogios, dúvidas e sugestões</button>
+        <button type="button" role="tab" id="tab-ini" aria-selected="false" data-mode="ini">Indicar uma iniciativa</button>
+      </div>
+      <div class="sent" id="sent" hidden><h3>Mensagem enviada!</h3><p>Obrigado por escrever. Responderemos pelo e-mail que você informou.</p><button type="button" class="btn b-ghost" id="again">Enviar outra mensagem</button></div>
+      <form id="cform" method="POST" enctype="multipart/form-data" novalidate>
+        <input type="hidden" name="_subject" id="f-subject">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" id="f-next">
+        <input type="hidden" name="Tipo" id="f-tipo">
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="fld"><span>Nome completo *</span><input id="f-nome" name="Nome" autocomplete="name" required></label>
+        <label class="fld"><span>E-mail *</span><input id="f-email" name="email" type="email" autocomplete="email" required></label>
+        <label class="fld" data-only="ini"><span>Telefone (WhatsApp) *</span><input id="f-tel" name="Telefone (WhatsApp)" type="tel" inputmode="tel" autocomplete="tel" placeholder="(51) 99999-9999"></label>
+        <label class="fld" data-only="msg"><span>Mensagem *</span><textarea id="f-msg" name="Mensagem" rows="6"></textarea></label>
+        <div class="fld" data-only="ini">
+          <span id="ed-label">Detalhes da iniciativa *</span>
+          <div class="rte">
+            <div class="tb" role="toolbar" aria-label="Formatação">
+              <button type="button" data-cmd="bold" title="Negrito"><b>N</b></button>
+              <button type="button" data-cmd="italic" title="Itálico"><i>I</i></button>
+              <button type="button" data-cmd="underline" title="Sublinhado"><u>S</u></button>
+              <button type="button" data-cmd="formatBlock" data-val="h3" title="Título">T</button>
+              <button type="button" data-cmd="insertUnorderedList" title="Lista">• Lista</button>
+              <button type="button" data-cmd="insertOrderedList" title="Lista numerada">1. Lista</button>
+              <button type="button" data-cmd="link" title="Inserir link">Link</button>
+              <button type="button" data-cmd="image" title="Inserir imagem">Imagem</button>
+              <button type="button" data-cmd="removeFormat" title="Limpar formatação">Limpar</button>
+            </div>
+            <div class="ed" id="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ed-label" data-ph="Conte quem são, o que fazem, do que precisam, como ajudar, contatos, links..."></div>
+          </div>
+          <input type="file" id="img-pick" accept="image/*" hidden>
+          <textarea name="Detalhes da iniciativa" id="f-det" hidden></textarea>
+        </div>
+        <div class="fld" data-only="ini">
+          <span>Anexos (opcional)</span>
+          <label class="drop"><input type="file" id="att-pick" multiple>Escolher arquivos (PDF, fotos, documentos)</label>
+          <ul class="att" id="att-list"></ul>
+          <small class="note">Até 10 MB no total, contando as imagens do texto.</small>
+        </div>
+        <div id="file-slots" hidden></div>
+        <p class="err" id="err" role="alert" hidden></p>
+        <button class="btn b-main" type="submit" id="send">Enviar mensagem</button>
+      </form>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer class="band foot">
@@ -231,6 +317,7 @@ img{max-width:100%}
     <h2>Ajudou? Passe adiante!</h2>
     <p><b>apostoladocotidiano.com.br</b></p>
     <p>Compartilhar esta página com amigos, família e grupos também é uma forma de caridade.</p>
+    <div class="btns" style="justify-content:center"><a class="btn b-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="#contato">Fale com a gente</a></div>
     <p class="verse">“É preciso pedir-te mais: porque podes dar mais, e deves dar mais. Pensa nisso.” (São Josemaria Escrivá, Sulco 13)</p>
   </div>
 </footer>
@@ -282,6 +369,82 @@ const toast=document.getElementById('toast');let tt;
 const show=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)};
 const copy=async(txt,msg)=>{try{await navigator.clipboard.writeText(txt);show(msg)}catch(e){show('Não deu para copiar: '+txt)}};
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copy,b.dataset.msg)));
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const form=$('cform'),ed=$('ed'),err=$('err');
+const TO=['thiagokf','live.com'].join('@');
+form.action='https://formsubmit.co/'+TO;
+let mode='msg';const files=[];
+const setMode=m=>{mode=m;
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===m));
+ document.querySelectorAll('[data-only]').forEach(el=>el.hidden=el.dataset.only!==m);
+ err.hidden=true;document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'))};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+form.addEventListener('input',e=>{e.target.classList?.remove('bad');ed.parentElement.classList.remove('bad');err.hidden=true});
+setMode('msg');
+// editor
+const exec=(c,v)=>{ed.focus();document.execCommand(c,false,v)};
+let saved=null;
+const save=()=>{const s=getSelection();if(s.rangeCount&&ed.contains(s.anchorNode))saved=s.getRangeAt(0).cloneRange()};
+ed.addEventListener('keyup',save);ed.addEventListener('mouseup',save);ed.addEventListener('blur',save);
+const restore=()=>{ed.focus();if(saved){const s=getSelection();s.removeAllRanges();s.addRange(saved)}};
+document.querySelectorAll('.tb button').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
+document.querySelectorAll('.tb button').forEach(b=>b.addEventListener('click',()=>{
+ const c=b.dataset.cmd;
+ if(c==='image'){save();$('img-pick').click();return}
+ if(c==='link'){save();const u=window.prompt('Endereço do link (https://...)');if(u){restore();exec('createLink',/^https?:\/\//.test(u)?u:'https://'+u)}return}
+ if(c==='formatBlock'){restore();exec('formatBlock',document.queryCommandValue('formatBlock')==='h3'?'p':'h3');return}
+ restore();exec(c,b.dataset.val)}));
+const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=()=>ok(r.result);im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height));if(k===1&&f.size<800e3)return ok(r.result);const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(f)});
+const addImg=async f=>{if(!f||!/^image\//.test(f.type))return;const src=await shrink(f);restore();exec('insertHTML','<img src="'+src+'" alt=""><p><br></p>');save()};
+$('img-pick').addEventListener('change',e=>{addImg(e.target.files[0]);e.target.value=''});
+ed.addEventListener('paste',e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();save();addImg(it.getAsFile())}});
+ed.addEventListener('drop',e=>{const f=[...(e.dataTransfer?.files||[])].filter(x=>x.type.startsWith('image/'));if(f.length){e.preventDefault();save();f.forEach(addImg)}});
+// attachments
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kb=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1e3))+' KB';
+const drawAtt=()=>{$('att-list').innerHTML=files.map((f,i)=>`<li><span>${esc(f.name)} · ${kb(f.size)}</span><button type="button" data-i="${i}">Remover</button></li>`).join('')};
+$('att-pick').addEventListener('change',e=>{files.push(...e.target.files);e.target.value='';drawAtt()});
+$('att-list').addEventListener('click',e=>{const i=e.target.dataset?.i;if(i!==undefined){files.splice(+i,1);drawAtt()}});
+// submit
+const dataURLtoFile=(d,n)=>{const [h,b]=d.split(',');const mime=h.match(/:(.*?);/)[1];const bin=atob(b);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new File([u],n,{type:mime})};
+const fail=(m,el)=>{err.textContent=m;err.hidden=false;if(el){el.classList.add('bad');(el.focus?el:ed).focus()}return false};
+form.addEventListener('submit',e=>{
+ document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));err.hidden=true;
+ const nome=$('f-nome'),email=$('f-email');
+ if(nome.value.trim().split(/\s+/).length<2){e.preventDefault();return fail('Informe seu nome completo.',nome)}
+ if(!/^\S+@\S+\.\S+$/.test(email.value.trim())){e.preventDefault();return fail('Informe um e-mail válido.',email)}
+ const slots=$('file-slots');slots.innerHTML='';
+ if(mode==='msg'){
+  if(!$('f-msg').value.trim()){e.preventDefault();return fail('Escreva sua mensagem.',$('f-msg'))}
+  $('f-tel').disabled=true;$('f-det').disabled=true;$('f-msg').disabled=false;
+  $('f-tipo').value='Crítica, elogio, dúvida ou sugestão';
+  $('f-subject').value='Apostolado Cotidiano: nova mensagem de '+nome.value.trim();
+ }else{
+  const tel=$('f-tel');
+  if(tel.value.replace(/\D/g,'').length<10){e.preventDefault();return fail('Informe um telefone (WhatsApp) com DDD.',tel)}
+  const imgs=[...ed.querySelectorAll('img')];
+  if(!ed.innerText.trim()&&!imgs.length){e.preventDefault();ed.parentElement.classList.add('bad');ed.focus();return fail('Conte os detalhes da iniciativa.')}
+  const all=[...files];const clone=ed.cloneNode(true);
+  [...clone.querySelectorAll('img')].forEach((im,i)=>{const n='imagem-'+(i+1)+'.jpg';try{all.push(dataURLtoFile(im.src,n))}catch(x){}});
+  const html='<!doctype html><meta charset="utf-8"><title>Detalhes da iniciativa</title><body style="font:16px/1.5 sans-serif;max-width:760px;margin:24px auto;padding:0 16px"><h2>Indicação de '+esc(nome.value.trim())+'</h2>'+ed.innerHTML+'</body>';
+  all.unshift(new File([html],'detalhes-da-iniciativa.html',{type:'text/html'}));
+  const total=all.reduce((s,f)=>s+f.size,0);
+  if(total>10e6){e.preventDefault();return fail('Os anexos e imagens somam '+kb(total)+'. O limite é 10 MB: remova ou reduza algum arquivo.')}
+  try{all.forEach((f,i)=>{const inp=document.createElement('input');inp.type='file';inp.name='anexo'+(i+1);const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;slots.appendChild(inp)})}catch(x){}
+  $('f-det').value=ed.innerText.trim()+(imgs.length?'\n\n['+imgs.length+' imagem(ns) no texto, enviadas em anexo]':'')+'\n\n(Versão formatada no anexo detalhes-da-iniciativa.html)';
+  $('f-msg').disabled=true;$('f-tel').disabled=false;$('f-det').disabled=false;
+  $('f-tipo').value='Indicação de nova iniciativa';
+  $('f-subject').value='Apostolado Cotidiano: indicação de iniciativa de '+nome.value.trim();
+ }
+ $('f-next').value=location.origin+location.pathname+'?enviado=1#contato';
+ $('send').textContent='Enviando...';
+});
+if(/[?&]enviado=1/.test(location.search)){form.hidden=true;document.querySelector('.seg').hidden=true;$('sent').hidden=false}
+$('again').addEventListener('click',()=>{form.hidden=false;document.querySelector('.seg').hidden=false;$('sent').hidden=true;history.replaceState(null,'',location.pathname+'#contato')});
 }
 </script>
 </body>
