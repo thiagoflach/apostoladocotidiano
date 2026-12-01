@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Iniciativas de apostolado e caridade que precisam de apoio: veja como ajudar.">
+<meta property="og:title" content="Apostolado Cotidiano">
+<meta property="og:description" content="Iniciativas de apostolado e caridade que precisam de apoio: veja como ajudar.">
+<meta property="og:image" content="https://apostoladocotidiano.com.br/img/pe-danton-livros.jpg">
+<title>Apostolado Cotidiano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, tender and hopeful (Advento, caridade entre amigos)
+   IDEA a coroa do Advento: cada vela é uma iniciativa, acesa quando precisa de ajuda agora
+   PICTURE coroa de Advento ilustrada em SVG, 4 velas nomeadas e clicáveis
+   COLOUR violeta litúrgico profundo no topo, papel claro, dourado da chama, rosa Gaudete, verde do ramo
+   TYPE Fraunces (display) + Nunito Sans (texto)
+   LAYOUT laptop: título e convite à esquerda, coroa à direita; celular: título, coroa, atalhos */
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f3,#16121c);--ink:light-dark(#231b2b,#efe8f3);--soft:light-dark(#5d5266,#b9aec2);--card:light-dark(#ffffff,#211b29);--line:light-dark(#e7dfd5,#362d40);--vio:#3d2357;--vio2:#5a3580;--gold:#f2b632;--rose:light-dark(#c2457a,#ec7aa8);--green:light-dark(#2f7a4b,#6ccf8f);--wa:#1f9d55;--tint:light-dark(#f3edf7,#2a2233)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1140px;margin:0 auto}
+.hero{background:radial-gradient(120% 90% at 80% 20%,#5a3580 0%,#2a1640 70%);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.brand{display:flex;align-items:center;gap:8px;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:20px;color:#fff;margin-bottom:22px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:18px;color:#e6dcef;max-width:34em}
+.verse{font-family:Fraunces,serif;font-style:italic;color:#f6dfa0;margin-top:18px;font-size:17px}
+.wreath{width:100%;aspect-ratio:1/0.82}
+.wreath svg{width:100%;height:100%;display:block}
+.wreath a{cursor:pointer}
+.wreath a:hover .cnd,.wreath a:focus .cnd{filter:brightness(1.15)}
+.flame{transform-origin:center bottom;transform-box:fill-box;animation:fl 2.4s ease-in-out infinite alternate}
+@keyframes fl{to{transform:scale(.9,1.08) skewX(3deg)}}
+@media (prefers-reduced-motion:reduce){.flame{animation:none}}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.hero .navwrap{display:block}
+.chip{display:block;text-decoration:none;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px 14px;color:#fff}
+.chip:hover{background:rgba(255,255,255,.14)}
+.chip b{display:block;font-size:15px;line-height:1.25}
+.chip small{font-size:13px;color:#e6dcef}
+.tag{display:inline-block;white-space:nowrap;font-size:13px;font-weight:800;border-radius:99px;padding:2px 10px;margin-bottom:6px}
+.t-urg{background:var(--gold);color:#2a1640}
+.t-on{background:#7fd39b;color:#123a22}
+.t-soon{background:rgba(255,255,255,.2);color:#fff}
+.ini{border-bottom:1px solid var(--line)}
+.ini .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ini:nth-of-type(odd) .media{order:2}
+.media{position:sticky;top:20px}
+.media img{width:100%;border-radius:18px;display:block;box-shadow:0 10px 30px rgba(40,20,60,.18)}
+.media figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.kicker{font-weight:800;color:var(--rose);font-size:15px;margin-bottom:8px}
+.ini h2{font-size:clamp(30px,4.2vw,44px);font-weight:800;margin-bottom:14px}
+.lead{font-size:18px}
+.deadline{display:flex;gap:16px;align-items:center;background:var(--tint);border-radius:16px;padding:14px 18px;margin:18px 0}
+.deadline .num{font-family:Fraunces,serif;font-weight:800;font-size:44px;line-height:1;color:var(--rose);white-space:nowrap}
+.deadline p{margin:0;font-size:15px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:10px;margin:18px 0}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.fact b{display:block;font-size:13px;color:var(--soft);font-weight:800}
+.steps{counter-reset:s;list-style:none;padding:0;margin:20px 0}
+.steps li{counter-increment:s;position:relative;padding:4px 0 12px 48px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;background:var(--vio2);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:16px;top:38px;bottom:2px;width:2px;background:var(--line)}
+h3{font-size:22px;margin:26px 0 6px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;font-weight:800;font-size:16px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.b-main{background:var(--rose);color:#fff}
+.b-main:hover{filter:brightness(1.08)}
+.b-wa{background:var(--wa);color:#fff}
+.b-ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.b-ghost:hover{border-color:var(--vio2)}
+.pix{background:var(--card);border:2px dashed var(--green);border-radius:16px;padding:16px 18px;margin:18px 0}
+.pix .key{font-family:Fraunces,serif;font-weight:800;font-size:clamp(24px,4vw,32px);letter-spacing:.01em;white-space:nowrap;color:var(--green)}
+.pix p{margin:2px 0 10px;font-size:15px;color:var(--soft)}
+.items{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:10px 0}
+.items li{background:var(--tint);border-radius:99px;padding:6px 14px;font-size:15px;font-weight:600}
+.addr{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:12px;padding:14px 18px;font-style:normal;line-height:1.5}
+.note{font-size:15px;color:var(--soft)}
+.links{display:grid;gap:10px;margin:14px 0}
+.lnk{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-decoration:none}
+.lnk:hover{border-color:var(--vio2)}
+.lnk b{display:block}
+.lnk span{font-size:14px;color:var(--soft)}
+.lnk i{font-style:normal;font-weight:800;color:var(--rose);white-space:nowrap}
+.coupon{font-family:ui-monospace,Menlo,monospace;background:var(--gold);color:#2a1640;border-radius:6px;padding:1px 8px;font-weight:800}
+.soon{background:var(--tint)}
+.soon .wrap{display:block;text-align:left;max-width:760px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#231b2b;color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+.foot{background:#2a1640;color:#e6dcef;text-align:center}
+.foot h2{color:#fff;font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+.foot .btns{justify-content:center}
+@media(max-width:860px){.hero .wrap,.ini .wrap{grid-template-columns:minmax(0,1fr)}.ini:nth-of-type(odd) .media{order:0}.media{position:static;max-width:560px}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.wreath{max-width:460px;margin:0 auto}}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <div class="brand"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 2v20M5 8h14" stroke="#f2b632" stroke-width="2.6" stroke-linecap="round"/></svg>Apostolado Cotidiano</div>
+      <h1>Neste Advento, <span>acenda uma luz</span> na vida de alguém</h1>
+      <p>Reuni aqui algumas iniciativas de apostolado e caridade que estão precisando de ajuda agora. Escolha uma (ou mais!), veja como ajudar e, se puder, compartilhe com quem também queira fazer o bem.</p>
+      <p class="verse">“Cada vez que o fizestes a um destes meus irmãos mais pequeninos, a mim o fizestes.” (Mt 25,40)</p>
+    </div>
+    <div class="wreath" aria-label="Coroa do Advento: cada vela é uma iniciativa">
+      <svg viewBox="0 0 400 330" role="img">
+        <defs>
+          <radialGradient id="glow"><stop offset="0" stop-color="#ffd76a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd76a" stop-opacity="0"/></radialGradient>
+          <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a1f"/><stop offset=".6" stop-color="#ffd23f"/><stop offset="1" stop-color="#fff6c8"/></linearGradient>
+          <linearGradient id="cv" x1="0" x2="1"><stop offset="0" stop-color="#6b3d96"/><stop offset=".45" stop-color="#9161c0"/><stop offset="1" stop-color="#55307a"/></linearGradient>
+          <linearGradient id="cr" x1="0" x2="1"><stop offset="0" stop-color="#c25588"/><stop offset=".45" stop-color="#ea8fb7"/><stop offset="1" stop-color="#a83f72"/></linearGradient>
+          <g id="leaf"><path d="M0 0 C8 -9 22 -9 30 0 C22 9 8 9 0 0Z"/></g>
+        </defs>
+        <ellipse cx="200" cy="262" rx="170" ry="46" fill="#1a0d29" opacity=".55"/>
+        <g id="leaves"></g>
+        <g id="candles"></g>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap navwrap">
+    <nav class="chips" id="chips"></nav>
+  </div>
+</header>
+
+<main>
+<section class="band ini" id="cartinhas">
+  <div class="wrap">
+    <figure class="media" style="margin:0"><img src="img/educandario.jpg" alt="Página da campanha de apadrinhamento das cartinhas de Natal do Educandário São Luiz"><figcaption>A página das cartinhas: escolha uma criança e apadrinhe.</figcaption></figure>
+    <div>
+      <div class="kicker">Porto Alegre · Educandário São Luiz (Rede Guanelliana)</div>
+      <h2>Cartinhas de Natal: realize o pedido de uma criança</h2>
+      <p class="lead">Neste Natal, as crianças do Educandário São Luiz escreveram cartinhas contando seus desejos. Você pode apadrinhar uma delas e transformar esse pedido em realidade. É um gesto simples, que enche de alegria o coração de uma criança e testemunha o amor de Cristo que nasce para nós.</p>
+      <div class="deadline"><div class="num" id="days">3 dias</div><p><b>Entrega dos presentes até 4 de dezembro.</b><br>No dia 12/12, o Dia da Alegria, os presentes chegam às mãos das crianças.</p></div>
+      <h3>Como ajudar</h3>
+      <ol class="steps">
+        <li>Acesse a página das cartinhas.</li>
+        <li>Abra as cartinhas disponíveis e escolha a criança que você quer apadrinhar.</li>
+        <li>Preencha um cadastro rapidinho com nome, e-mail e telefone.</li>
+        <li>Você recebe um e-mail com a cartinha completa, os tamanhos, o endereço e o prazo.</li>
+        <li>Compre o presente e entregue no Educandário até 4/12.</li>
+      </ol>
+      <div class="btns"><a class="btn b-main" href="https://thiagoflach.github.io/cartinhas-natal-educandario/" target="_blank" rel="noopener">Escolher uma cartinha</a><a class="btn b-wa" href="https://wa.me/5551983110020" target="_blank" rel="noopener">Dúvidas no WhatsApp</a></div>
+      <div class="facts">
+        <div class="fact"><b>Onde entregar</b>R. Nicolau Coelho, 58, Vila Ipiranga, Porto Alegre</div>
+        <div class="fact"><b>Horário</b>Segunda a sexta, das 8h30 às 16h50</div>
+        <div class="fact"><b>Contato</b>(51) 98311-0020</div>
+      </div>
+      <p class="note">Cada cartinha é apadrinhada por uma só pessoa: assim que você confirma, ela sai da lista. Por privacidade, aparecem só o primeiro nome e a inicial do sobrenome da criança.</p>
+      <div class="btns"><a class="btn b-ghost" href="https://www.google.com/maps/search/?api=1&query=R.+Nicolau+Coelho,+58+-+Vila+Ipiranga,+Porto+Alegre" target="_blank" rel="noopener">Abrir no Google Maps</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ini" id="cestas">
+  <div class="wrap">
+    <figure class="media" style="margin:0"><img src="img/casa-vovo.jpg" alt="Cartaz da campanha de cestas básicas da Casa da Vovó e Netinhos"><figcaption>Cartaz oficial da campanha.</figcaption></figure>
+    <div>
+      <div class="kicker">Porto Alegre · Zona Norte</div>
+      <h2>Cestas básicas para as famílias da Casa da Vovó e Netinhos</h2>
+      <p class="lead">Desde 1985, a Associação Beneficente Casa da Vovó e Netinhos acolhe crianças e idosos em situação de vulnerabilidade, com convivência, reforço escolar, atividades educativas e muito carinho. Agora, eles precisam de ajuda para comprar alimentos e montar cestas básicas para as famílias atendidas.</p>
+      <div class="pix">
+        <b>Doe via PIX (CNPJ)</b>
+        <div class="key">26.094.727/0001-79</div>
+        <p>Qualquer valor faz diferença. Doe carinho em forma de alimento.</p>
+        <button class="btn b-main" data-copy="26094727000179" data-msg="Chave PIX copiada!">Copiar chave PIX</button>
+      </div>
+      <h3>O que vai nas cestas</h3>
+      <ul class="items"><li>Feijão</li><li>Farinha de trigo</li><li>Farinha de milho</li><li>Óleo</li><li>Macarrão</li><li>Açúcar</li><li>Café</li><li>Bolachas</li><li>Leite</li><li>Outros</li></ul>
+      <p class="note">O PIX facilita a logística, mas se preferir doar alimentos, fale com a associação pelas redes.</p>
+      <div class="facts">
+        <div class="fact"><b>Endereço</b>Rua Sete, 160, Vila Valneri Antunes, Bairro Mário Quintana, Porto Alegre</div>
+        <div class="fact"><b>Redes</b>Instagram @casadavovoenetinhos<br>Facebook: Associação Beneficente Casa da Vovó e Netinhos</div>
+      </div>
+      <div class="btns"><a class="btn b-ghost" href="https://www.instagram.com/casadavovoenetinhos/" target="_blank" rel="noopener">Ver no Instagram</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ini" id="livros">
+  <div class="wrap">
+    <figure class="media" style="margin:0"><img src="img/pe-danton-livros.jpg" alt="Pe. Danton com livros doados sobre uma mesa"><figcaption>Pe. Danton com parte dos livros já doados.</figcaption></figure>
+    <div>
+      <div class="kicker">Charqueadas/RS · Apostolado carcerário</div>
+      <h2>Livros católicos para os presídios de Charqueadas</h2>
+      <p class="lead">O Pe. Danton Gabriel Pereira, pároco da Paróquia Nossa Senhora dos Navegantes, presta assistência religiosa nas unidades prisionais de Charqueadas, cidade com a maior população carcerária do RS: sete casas prisionais e cerca de 6 mil presos.</p>
+      <p>A procura por leitura é real e cresce a cada dia, em parte porque a Resolução CNJ nº 391/2021 permite reduzir 4 dias de pena por livro lido e resenhado (até 12 por ano). O interesse existe. <b>O que falta é acervo:</b> sem livros suficientes, o programa simplesmente não acontece. Um bom livro pode ser o começo de uma conversão.</p>
+      <h3>Como ajudar</h3>
+      <ol class="steps">
+        <li>Escolha livros de espiritualidade católica (sugestões abaixo).</li>
+        <li>Compre e mande entregar direto no endereço do Pe. Danton.</li>
+        <li>Se quiser, avise o Thiago ou o padre para acompanharem a chegada.</li>
+      </ol>
+      <h3>Onde comprar</h3>
+      <div class="links">
+        <a class="lnk" href="https://cultordelivros.com.br/discount/PDANTON" target="_blank" rel="noopener"><div><b>Cultor de Livros, com desconto</b><span>Use o cupom <span class="coupon">PDANTON</span> (o link já aplica)</span></div><i>Abrir</i></a>
+        <a class="lnk" href="https://cultordelivros.com.br/colecoes/luzeiros/?mpage=2" target="_blank" rel="noopener"><div><b>Coleção Luzeiros</b><span>Recomendada pela editora: livros finos e simples, ideais para o projeto</span></div><i>Abrir</i></a>
+        <a class="lnk" href="https://cultordelivros.com.br/autores/francisco-faus1/?mpage=2" target="_blank" rel="noopener"><div><b>Livros do Pe. Francisco Faus</b><span>Também recomendados pela editora</span></div><i>Abrir</i></a>
+        <a class="lnk" href="https://www.amazon.com.br/hz/wishlist/ls/Y0LCZXTUQ6MW?ref_=wl_share" target="_blank" rel="noopener"><div><b>Lista de presentes na Amazon</b><span>Escolha um item e informe o endereço abaixo na entrega</span></div><i>Abrir</i></a>
+      </div>
+      <h3>Endereço de entrega</h3>
+      <address class="addr" id="addr">Igreja Cristo Rei<br>A/C Pe. Danton Gabriel Pereira<br>Av. Cruz de Malta, 1143-1249<br>Bairro Cruz de Malta<br>Charqueadas - RS<br>CEP 96745-000</address>
+      <div class="btns"><button class="btn b-ghost" data-copy="Igreja Cristo Rei - Pe. Danton Gabriel Pereira, Av. Cruz de Malta, 1143-1249, Bairro Cruz de Malta, Charqueadas - RS, CEP 96745-000" data-msg="Endereço copiado!">Copiar endereço</button></div>
+      <h3>Também dá para ajudar com seu tempo</h3>
+      <p>O Pe. Danton precisa de voluntários com <b>disponibilidade para visitar os presídios</b> e apoiar o apostolado carcerário. Se você sente esse chamado, converse com ele.</p>
+      <div class="btns"><a class="btn b-wa" href="https://wa.me/5551997893715" target="_blank" rel="noopener">Pe. Danton · (51) 99789-3715</a><a class="btn b-wa" href="https://wa.me/5551992961888" target="_blank" rel="noopener">Thiago Flach · (51) 99296-1888</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band soon" id="oculos">
+  <div class="wrap">
+    <div class="kicker">Charqueadas/RS · Pe. Danton · Em breve</div>
+    <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:10px">Armações de óculos para os detentos</h2>
+    <p>Muitos presos não conseguem ler por falta de óculos. Em breve vamos publicar aqui como doar armações. Fique de olho nesta página!</p>
+  </div>
+</section>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <h2>Ajudou? Passe adiante!</h2>
+    <p><b>apostoladocotidiano.com.br</b></p>
+    <p>Compartilhar esta página com amigos, família e grupos também é uma forma de caridade.</p>
+    <p class="verse">“É preciso pedir-te mais: porque podes dar mais, e deves dar mais. Pensa nisso.” (São Josemaria Escrivá, Sulco 13)</p>
+  </div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const D=[
+ {id:'cartinhas',name:'Cartinhas de Natal',sub:'Educandário São Luiz',tag:'urg',color:'url(#cv)',lit:true},
+ {id:'cestas',name:'Cestas básicas',sub:'Casa da Vovó e Netinhos',tag:'on',color:'url(#cv)',lit:true},
+ {id:'livros',name:'Livros nos presídios',sub:'Pe. Danton, Charqueadas',tag:'on',color:'url(#cr)',lit:true},
+ {id:'oculos',name:'Armações de óculos',sub:'Pe. Danton, Charqueadas',tag:'soon',color:'url(#cv)',lit:false}
+];
+const deadline=new Date('2026-12-04T16:50:00-03:00');
+const now=new Date();
+const day=x=>Date.UTC(x.getFullYear(),x.getMonth(),x.getDate());
+const left=now>deadline?0:Math.round((day(new Date(2026,11,4))-day(now))/864e5);
+const daysEl=document.getElementById('days');
+let urgTxt='Entrega até 4/12';
+if(now>deadline){daysEl.textContent='Encerrado';urgTxt='Prazo encerrado';D[0].tag='soon';D[0].lit=false}
+else if(left===0){daysEl.textContent='Hoje';urgTxt='Último dia!'}
+else if(left===1){daysEl.textContent='Amanhã';urgTxt='Termina amanhã'}
+else{daysEl.textContent=left+' dias';urgTxt='Faltam '+left+' dias'}
+const tagTxt={urg:urgTxt,on:'Aberta',soon:'Em breve'};
+document.getElementById('chips').innerHTML=D.map(d=>`<a class="chip" href="#${d.id}"><span class="tag t-${d.tag}">${tagTxt[d.tag]}</span><b>${d.name}</b><small>${d.sub}</small></a>`).join('');
+// leaves of the wreath
+let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+const greens=['#2f7a4b','#3c8f58','#25633d','#4aa066','#1f5534'];
+let L='';
+for(let i=0;i<70;i++){const a=i/70*Math.PI*2+r()*.1;const rx=150+r()*14-7,ry=48+r()*8-4;const x=200+Math.cos(a)*rx,y=232+Math.sin(a)*ry;const ang=a*180/Math.PI+90+(r()*50-25);const sc=.9+r()*.7;L+=`<use href="#leaf" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${ang.toFixed(0)}) scale(${sc.toFixed(2)})" fill="${greens[i%5]}"/>`}
+for(let i=0;i<9;i++){const a=(i/9)*Math.PI*2+.3;L+=`<circle cx="${(200+Math.cos(a)*152).toFixed(1)}" cy="${(234+Math.sin(a)*50).toFixed(1)}" r="6" fill="#c8243c"/><circle cx="${(198+Math.cos(a)*152).toFixed(1)}" cy="${(232+Math.sin(a)*50).toFixed(1)}" r="2" fill="#ff9aa8"/>`}
+document.getElementById('leaves').innerHTML=L;
+// candles: back two first (higher), front two last
+const pos=[{x:130,base:210,h:118},{x:270,base:210,h:118},{x:85,base:248,h:132},{x:315,base:248,h:132}];
+const order=[0,1,2,3];
+const idxMap=[1,3,0,2];// which initiative goes to which slot
+let C='';
+order.forEach(k=>{const p=pos[k];const d=D[idxMap[k]];const w=30,top=p.base-p.h;
+ C+=`<a href="#${d.id}" aria-label="${d.name}">`;
+ if(d.lit)C+=`<circle cx="${p.x}" cy="${top-16}" r="38" fill="url(#glow)"/>`;
+ C+=`<g class="cnd"><rect x="${p.x-w/2}" y="${top}" width="${w}" height="${p.h}" rx="5" fill="${d.color}"/><ellipse cx="${p.x}" cy="${top}" rx="${w/2}" ry="4" fill="#b58ad8" opacity=".7"/></g>`;
+ C+=`<line x1="${p.x}" y1="${top}" x2="${p.x}" y2="${top-9}" stroke="#2a1a12" stroke-width="2"/>`;
+ if(d.lit)C+=`<path class="flame" d="M${p.x} ${top-36} C${p.x+10} ${top-22} ${p.x+9} ${top-8} ${p.x} ${top-6} C${p.x-9} ${top-8} ${p.x-10} ${top-22} ${p.x} ${top-36}Z" fill="url(#fl)"/>`;
+ else C+=`<path d="M${p.x} ${top-10} q6 -10 0 -18 q-6 -8 0 -16" stroke="#cbb9da" stroke-width="2" fill="none" opacity=".5"/>`;
+ C+=`</a>`});
+document.getElementById('candles').innerHTML=C;
+// toast + copy
+const toast=document.getElementById('toast');let tt;
+const show=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)};
+const copy=async(txt,msg)=>{try{await navigator.clipboard.writeText(txt);show(msg)}catch(e){show('Não deu para copiar: '+txt)}};
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(b.dataset.copy,b.dataset.msg)));
+}
+</script>
+</body>
+</html>
+
