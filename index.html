@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0d0f1c">
+<meta name="theme-color" content="#fbfaf7">
 <meta name="description" content="Iniciativas de apostolado e caridade que precisam de apoio: veja como ajudar.">
 <meta property="og:title" content="Apostolado Cotidiano">
 <meta property="og:description" content="Iniciativas de apostolado e caridade que precisam de apoio: veja como ajudar.">
 <meta property="og:image" content="https://apostoladocotidiano.com.br/img/pe-danton-livros.jpg">
 <title>Apostolado Cotidiano</title>
+<meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -21,12 +22,12 @@
    Cor: noite #0d0f1c, ouro #f2c14e, vidros rubi/esmeralda/safira/âmbar/violeta. Páginas internas claras (ou escuras, conforme o tema do aparelho).
    Tipo: Newsreader (títulos, serifa de tamanho óptico) + Atkinson Hyperlegible (leitura fácil).
    Revisão contra o genérico: nada de cards iguais em fileira (o mosaico tem hierarquia), nada de palavra destacada no título, sem rótulos em caixa-alta. */
-:root{color-scheme:light dark;--bg:light-dark(#f5f4f8,#12121b);--ink:light-dark(#191726,#efedf6);--soft:light-dark(#4c4860,#b8b3c8);--card:light-dark(#ffffff,#1c1b28);--line:light-dark(#dcd8e5,#33313f);--tint:light-dark(#ecebf2,#25243300);--night:#0d0f1c;--gold:#f2c14e;--vio2:light-dark(#2b4f9a,#93b2ee);--rose:light-dark(#a8213a,#e3647a);--green:light-dark(#1d6f46,#63c993);--wa:#1b8a4b;--ruby:#a8213a;--emerald:#1d6f46;--sapphire:#24539e;--amber:#c98a12;--violet:#4a2f7a;--r:26px}
-:root{--tint:light-dark(#ecebf2,#252433)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f7f6fa;--ink:#191726;--soft:#4c4860;--card:#ffffff;--line:#dcd8e5;--tint:#ecebf2;--night:#0d0f1c;--gold:#f2c14e;--goldink:#8a5d00;--vio2:#2b4f9a;--rose:#a8213a;--green:#1d6f46;--wa:#1b8a4b;--ruby:#a8213a;--emerald:#1d6f46;--sapphire:#24539e;--amber:#c98a12;--violet:#4a2f7a;--r:26px}
+:root{--tint:#ecebf2}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-tap-highlight-color:transparent}
-body{background:var(--night);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;margin:0}
+body{background:#fbfaf7;color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;margin:0}
 h1,h2,h3{font-family:Newsreader,Georgia,serif;font-optical-sizing:auto;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
 a,button{touch-action:manipulation}
 a{color:inherit}
@@ -36,41 +37,45 @@ a{color:inherit}
 .skip{position:absolute;left:-9999px;top:8px;z-index:50;background:#fff;color:#000;padding:8px 14px;border-radius:8px}
 .skip:focus{left:16px}
 /* ---------- inicial ---------- */
-.home{height:100svh;min-height:520px;display:flex;flex-direction:column;color:#f4f1fb;background:radial-gradient(60% 50% at 12% 0%,rgba(242,193,78,.18),transparent 70%),radial-gradient(50% 60% at 100% 100%,rgba(106,72,160,.32),transparent 70%),var(--night);padding-block:calc(env(safe-area-inset-top,0px) + clamp(14px,3vh,34px)) calc(env(safe-area-inset-bottom,0px) + clamp(12px,2.6vh,30px))}
+.home{height:100svh;min-height:520px;display:flex;flex-direction:column;color:var(--ink);background:radial-gradient(55% 50% at 8% 0%,rgba(242,193,78,.22),transparent 70%),radial-gradient(50% 60% at 100% 100%,rgba(120,150,230,.18),transparent 70%),#fbfaf7;padding-block:calc(env(safe-area-inset-top,0px) + clamp(14px,3vh,34px)) calc(env(safe-area-inset-bottom,0px) + clamp(12px,2.6vh,30px))}
 .home>.wrap{width:100%;flex:1;display:flex;flex-direction:column;gap:clamp(12px,2.4vh,26px);min-height:0}
 .hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 32px}
-.brand{display:flex;align-items:center;gap:9px;font-family:Newsreader,serif;font-weight:600;font-size:19px;color:var(--gold);width:100%}
+.brand{display:flex;align-items:center;gap:9px;font-family:Newsreader,serif;font-weight:600;font-size:19px;color:var(--goldink);width:100%}
 .brand svg{flex:none}
-.hd h1{font-size:clamp(30px,4.4vw,56px);color:#fff}
-.hd p{margin:0;max-width:27em;font-size:clamp(16px,1.4vw,19px);color:#c9c3da}
+.hd h1{font-size:clamp(30px,4.4vw,56px);color:var(--ink)}
+.hd p{margin:0;max-width:27em;font-size:clamp(16px,1.4vw,19px);color:var(--soft)}
 .bento{flex:1;min-height:0;display:grid;gap:clamp(10px,1.3vw,18px);grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"c a b" "c d e"}
-.tile{--tx:0deg;--ty:0deg;--s:1;position:relative;display:block;border-radius:var(--r);overflow:hidden;text-decoration:none;color:#fff;background:#151726;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 24px 50px -24px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.08);transform:perspective(900px) rotateX(var(--tx)) rotateY(var(--ty)) scale(var(--s));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease;opacity:0;animation:rise .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*90ms + 120ms)}
+.tile{--tx:0deg;--ty:0deg;--s:1;position:relative;display:block;border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;box-shadow:0 0 0 1px rgba(25,23,38,.08),0 22px 44px -26px rgba(40,30,80,.45);transform:perspective(900px) rotateX(var(--tx)) rotateY(var(--ty)) scale(var(--s));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease;opacity:0;animation:rise .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*90ms + 120ms)}
 @keyframes rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
-.tile:hover{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 30px 70px -20px var(--glow),0 0 0 1px rgba(255,255,255,.16)}
+.tile:hover{box-shadow:0 0 0 1px rgba(25,23,38,.1),0 30px 60px -22px var(--glow)}
 .tile.press{--s:.97;transition:transform .12s ease-out}
 .tile .art{position:absolute;inset:0}
 .tile .art svg{width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .tile:hover .art svg{transform:scale(1.04)}
-.tile .tx{position:absolute;left:0;right:0;bottom:0;padding:clamp(14px,1.8vw,24px);padding-top:clamp(40px,8vh,90px);background:linear-gradient(to bottom,rgba(9,8,18,0),rgba(9,8,18,.78) 45%,rgba(9,8,18,.92));display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.tile h2{font-size:clamp(22px,2.2vw,32px);color:#fff}
-.tile .hook{margin:0;font-size:16px;line-height:1.4;color:#d9d4e8;max-width:26em}
-.status{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;border-radius:99px;padding:3px 12px;white-space:nowrap;background:rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);color:#fff;font-variant-numeric:tabular-nums}
+.tile .tx{position:absolute;left:10px;right:10px;bottom:10px;padding:clamp(12px,1.4vw,18px) clamp(14px,1.6vw,20px);border-radius:calc(var(--r) - 8px);background:rgba(255,255,255,.86);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 24px -14px rgba(25,23,38,.45);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.tile h2{font-size:clamp(22px,2.1vw,30px);color:var(--ink)}
+.tile .hook{margin:0;font-size:16px;line-height:1.4;color:var(--soft);max-width:26em}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;border-radius:99px;padding:3px 12px;white-space:nowrap;background:var(--tint);color:var(--ink);font-variant-numeric:tabular-nums}
 .status.urg{background:var(--gold);border-color:var(--gold);color:#241a05}
 .status.urg::before{content:"";width:8px;height:8px;border-radius:50%;background:#a8213a}
-.tile.soon .art svg{filter:grayscale(.7) brightness(.75)}
-.tile.soon .status{border-style:dashed}
+.tile.soon .art svg{filter:grayscale(.7) brightness(1.05) contrast(.85)}
+.tile.soon .status{background:transparent;box-shadow:0 0 0 1.5px var(--line) inset}
 .t-cartinhas{grid-area:c}.t-cestas{grid-area:a}.t-livros{grid-area:b}.t-oculos{grid-area:d}
-.t-contato{grid-area:e;background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.03));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(14px,1.8vw,24px);gap:8px}
-.t-contato .ic{position:absolute;top:clamp(14px,1.8vw,24px);left:clamp(14px,1.8vw,24px);width:48px;height:48px;border-radius:14px;background:rgba(242,193,78,.14);display:grid;place-items:center;color:var(--gold)}
+.t-contato{grid-area:e;background:linear-gradient(150deg,#fff,#f1eefa);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(14px,1.8vw,24px);gap:8px}
+.t-contato .ic{position:absolute;top:clamp(14px,1.8vw,24px);left:clamp(14px,1.8vw,24px);width:48px;height:48px;border-radius:14px;background:#efe8fb;display:grid;place-items:center;color:var(--violet)}
 .t-contato h2{font-size:clamp(20px,1.9vw,27px)}
-.t-contato p{margin:0;font-size:16px;color:#d9d4e8;line-height:1.4}
-.t-contato .go{font-weight:700;color:var(--gold);font-size:16px}
+.t-contato p{margin:0;font-size:16px;color:var(--soft);line-height:1.4}
+.cta{align-self:flex-start;display:inline-flex;align-items:center;min-height:38px;margin-top:4px;padding:6px 16px;border-radius:99px;background:var(--c);color:#fff;font-weight:700;font-size:16px;white-space:nowrap;box-shadow:0 8px 18px -10px var(--c);transition:transform .12s ease-out,filter .2s}
+.tile:hover .cta{filter:brightness(1.1)}
+.cta .cs{display:none}
+.tile.soon .cta{background:transparent;color:var(--ink);box-shadow:0 0 0 1.5px var(--line) inset}
+.t-contato .go{font-weight:700;color:var(--violet);font-size:16px}
 @media (hover:hover) and (pointer:fine){.tile{will-change:transform}}
 /* ---------- folha (página da iniciativa) ---------- */
-.scrim{position:fixed;inset:0;z-index:20;background:rgba(6,6,14,.55);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);opacity:0}
-.sheet{position:fixed;z-index:21;inset:clamp(12px,3vh,32px) max(24px,calc((100vw - 1160px)/2));border-radius:28px;overflow:hidden;background:var(--bg);color:var(--ink);box-shadow:0 40px 120px -30px rgba(0,0,0,.8)}
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(40,36,70,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0}
+.sheet{--hbg:color-mix(in srgb,var(--g) 9%,#fff);position:fixed;z-index:21;inset:clamp(12px,3vh,32px) max(24px,calc((100vw - 1160px)/2));border-radius:28px;overflow:hidden;background:var(--bg);color:var(--ink);box-shadow:0 40px 120px -30px rgba(0,0,0,.8)}
 .sheet-in{height:100%;overflow-y:auto;overscroll-behavior:contain;outline:none;scroll-padding-top:80px}
-.sbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--night);transition:background-color .25s}
+.sbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--hbg);transition:background-color .25s}
 .sheet.scrolled .sbar{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 1px 0 var(--line)}
 .grab{display:none}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:6px 16px 6px 10px;border-radius:99px;border:0;background:var(--card);box-shadow:0 0 0 1px var(--line);font:inherit;font-weight:700;font-size:17px;text-decoration:none;color:var(--ink);cursor:pointer;flex:none}
@@ -78,15 +83,15 @@ a{color:inherit}
 .back:active{transform:scale(.97)}
 .stitle{font-family:Newsreader,serif;font-weight:600;font-size:19px;opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sheet.scrolled .stitle{opacity:1}
-.shero{position:relative;min-height:clamp(300px,44vh,420px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:radial-gradient(50% 75% at 85% 80%,var(--glow,rgba(242,193,78,.25)),transparent 70%),var(--night)}
-.shero .art{position:absolute;top:24px;bottom:-8px;right:max(4vw,24px);width:min(32%,300px);border-radius:999px 999px 0 0;overflow:hidden;box-shadow:0 0 0 5px #1a1524,0 0 0 6px rgba(255,255,255,.12),0 0 90px -10px var(--glow)}
+.shero{--hbg:color-mix(in srgb,var(--g) 9%,#fff);position:relative;min-height:clamp(280px,40vh,400px);display:flex;align-items:flex-end;color:var(--ink);overflow:hidden;background:radial-gradient(50% 80% at 85% 70%,var(--glow,rgba(242,193,78,.25)),transparent 70%),var(--hbg)}
+.shero .art{position:absolute;top:24px;bottom:-8px;right:max(4vw,24px);width:min(32%,300px);border-radius:999px 999px 0 0;overflow:hidden;box-shadow:0 0 0 5px #fff,0 0 0 6px rgba(25,23,38,.1),0 20px 60px -10px var(--glow)}
 .shero .art svg{width:100%;height:100%;display:block}
 .shero::after{content:none}
 .shero .ht{position:relative;z-index:1;width:100%;padding-block:clamp(20px,4vh,48px) clamp(22px,3vw,36px)}
 .shero .ht .wrap{max-width:1060px;padding-right:calc(min(32%,300px) + 32px)}
-.where{display:block;color:var(--gold);font-weight:700;font-size:17px;margin-bottom:6px}
-.shero h1{font-size:clamp(36px,5.4vw,64px);color:#fff}
-.shero p{margin:10px 0 0;font-size:clamp(18px,1.6vw,21px);max-width:34em;color:#e6e1f1}
+.where{display:block;color:var(--g);font-weight:700;font-size:17px;margin-bottom:6px;filter:brightness(.85)}
+.shero h1{font-size:clamp(36px,5.4vw,64px);color:var(--ink)}
+.shero p{margin:10px 0 0;font-size:clamp(18px,1.6vw,21px);max-width:34em;color:var(--soft)}
 .body{padding-block:clamp(24px,3.5vw,44px)}
 .body .wrap{max-width:1060px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}
 .side{position:sticky;top:84px;display:grid;gap:16px}
@@ -145,16 +150,21 @@ h3{font-size:27px;margin:36px 0 10px}
 @media(max-width:760px){
  .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"c c" "a b" "d e"}
  :root{--r:20px}
- .tile .tx{padding:12px 14px;padding-top:34px;gap:4px}
+ .tile .tx{padding:10px 12px;gap:4px;left:8px;right:8px;bottom:8px}
  .t-contato{padding:12px 14px}
  .t-contato .ic{width:40px;height:40px;top:12px;left:14px}
  .t-contato p{display:none}
+ .tile:not(.t-cartinhas) .status:not(.urg){display:none}
+ .cta{min-height:34px;padding:4px 12px;font-size:15px;margin-top:2px}
+ .cta .cl{display:none}
+ .cta .cs{display:inline}
+ .t-cartinhas .hook{display:none}
  .sheet{inset:calc(env(safe-area-inset-top,0px) + 10px) 0 0 0;border-radius:24px 24px 0 0}
  .grab{display:block;position:absolute;top:6px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:var(--line)}
  .sbar{padding-top:16px;touch-action:none}
  .shero{min-height:250px}
- .shero .art{inset:0;width:auto;border-radius:0;box-shadow:none}
- .shero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(9,8,18,.15),rgba(9,8,18,.35) 40%,rgba(9,8,18,.92))}
+ .shero .art{position:relative;inset:auto;top:auto;right:auto;bottom:auto;width:100%;height:190px;border-radius:0;box-shadow:none;flex:none}
+ .shero{flex-direction:column;align-items:stretch}
  .shero .ht .wrap{padding-right:0}
 }
 @media(max-width:560px){.count{flex-direction:column;align-items:flex-start;gap:6px}.hd p{font-size:16px;line-height:1.45}}
@@ -200,11 +210,11 @@ img{max-width:100%}
   <div class="wrap">
     <header class="hd">
       <div class="brand" translate="no"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2v20M5 8h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Apostolado Cotidiano</div>
-      <h1>Onde você quer ajudar hoje?</h1>
-      <p>Iniciativas de apostolado e caridade que precisam de apoio agora. Toque em uma para ver como ajudar.</p>
+      <h1>Vamos fazer o bem juntos?</h1>
+      <p>Escolha uma iniciativa e participe do jeito que puder: com uma doação, um presente ou o seu tempo.</p>
     </header>
     <nav class="bento" id="bento" aria-label="Iniciativas">
-      <a class="tile t-contato" href="#contato" data-id="contato" style="--i:4;--glow:rgba(170,140,230,.5)"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M12 9.2c-1-1.4-3.2-.7-2.8.8.3 1.2 2.8 2.6 2.8 2.6s2.5-1.4 2.8-2.6c.4-1.5-1.8-2.2-2.8-.8z" fill="currentColor" stroke="none"/></svg></span><h2>Fale com a gente</h2><p>Conhece outra iniciativa que precisa de ajuda? Indique aqui.</p><span class="go">Enviar mensagem</span></a>
+      <a class="tile t-contato" href="#contato" data-id="contato" style="--i:4;--glow:rgba(170,140,230,.5)"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M12 9.2c-1-1.4-3.2-.7-2.8.8.3 1.2 2.8 2.6 2.8 2.6s2.5-1.4 2.8-2.6c.4-1.5-1.8-2.2-2.8-.8z" fill="currentColor" stroke="none"/></svg></span><h2>Fale com a gente</h2><p>Conhece outra iniciativa que precisa de ajuda? Indique aqui.</p><span class="cta" style="--c:#4a2f7a"><span class="cl">Indicar ou escrever</span><span class="cs">Escrever</span></span></a>
     </nav>
   </div>
 </main>
@@ -217,7 +227,7 @@ img{max-width:100%}
     <div class="body gut"><div class="wrap">
     <div>
       <div class="now">
-        <h2>O que fazer agora</h2>
+        <h2>Como participar agora</h2>
         <p>Escolha uma cartinha na página da campanha e entregue o presente no Educandário.</p>
         <div class="count"><div class="num" data-days>3 dias</div><p><b>Prazo de entrega: 4 de dezembro.</b><br>No dia 12, o Dia da Alegria, os presentes chegam às crianças.</p></div>
         <div class="btns"><a class="btn b-main" href="https://thiagoflach.github.io/cartinhas-natal-educandario/" target="_blank" rel="noopener">Escolher uma cartinha</a></div>
@@ -253,7 +263,7 @@ img{max-width:100%}
     <div class="body gut"><div class="wrap">
     <div>
       <div class="now">
-        <h2>O que fazer agora</h2>
+        <h2>Como participar agora</h2>
         <p>Faça um PIX de qualquer valor. Com ele, a associação compra os alimentos e monta as cestas.</p>
         <div class="pix">
           <b>Chave PIX (CNPJ)</b>
@@ -287,7 +297,7 @@ img{max-width:100%}
     <div class="body gut"><div class="wrap">
     <div>
       <div class="now">
-        <h2>O que fazer agora</h2>
+        <h2>Como participar agora</h2>
         <p>Compre um ou mais livros de espiritualidade católica e mande entregar no endereço do Pe. Danton.</p>
         <div class="btns"><a class="btn b-main" href="https://cultordelivros.com.br/discount/PDANTON" target="_blank" rel="noopener">Comprar na Cultor de Livros</a><a class="btn b-ghost" href="https://www.amazon.com.br/hz/wishlist/ls/Y0LCZXTUQ6MW?ref_=wl_share" target="_blank" rel="noopener">Ver lista na Amazon</a></div>
       </div>
@@ -455,12 +465,12 @@ else{dTxt=left+' dias';sTxt='Faltam '+left+' dias'}
 document.querySelectorAll('[data-days]').forEach(e=>e.textContent=dTxt);
 // ---------- mosaico ----------
 const T=[
- {id:'cartinhas',t:'Cartinhas de Natal',h:'Realize o pedido de Natal de uma criança do Educandário São Luiz, em Porto Alegre.',s:sTxt,u:urg},
- {id:'cestas',t:'Cestas básicas',h:'Ajude a Casa da Vovó e Netinhos a alimentar famílias com um PIX.',s:'Aberta'},
- {id:'livros',t:'Livros nos presídios',h:'Doe livros católicos para os presos de Charqueadas.',s:'Aberta'},
- {id:'oculos',t:'Armações de óculos',h:'Para que os presos possam ler. Campanha em preparação.',s:'Em breve',soon:true}];
+ {id:'cartinhas',t:'Cartinhas de Natal',h:'Realize o pedido de Natal de uma criança do Educandário São Luiz, em Porto Alegre.',s:sTxt,u:urg,cta:'Quero apadrinhar',cs:'Apadrinhar'},
+ {id:'cestas',t:'Cestas básicas',h:'Ajude a Casa da Vovó e Netinhos a alimentar famílias com um PIX.',s:'Aberta',cta:'Quero doar',cs:'Doar'},
+ {id:'livros',t:'Livros nos presídios',h:'Doe livros católicos para os presos de Charqueadas.',s:'Aberta',cta:'Quero doar um livro',cs:'Doar livro'},
+ {id:'oculos',t:'Armações de óculos',h:'Para que os presos possam ler. Campanha em preparação.',s:'Em breve',soon:true,cta:'Saiba mais',cs:'Saiba mais'}];
 const bento=$('#bento');
-bento.insertAdjacentHTML('afterbegin',T.map((p,i)=>`<a class="tile t-${p.id}${p.soon?' soon':''}" href="#${p.id}" data-id="${p.id}" style="--i:${i};--glow:${PAL[p.id].glow}"><div class="art">${art(p.id)}</div><div class="tx"><span class="status${p.u?' urg':''}">${p.s}</span><h2>${p.t}</h2><p class="hook">${p.h}</p></div></a>`).join(''));
+bento.insertAdjacentHTML('afterbegin',T.map((p,i)=>`<a class="tile t-${p.id}${p.soon?' soon':''}" href="#${p.id}" data-id="${p.id}" style="--i:${i};--glow:${PAL[p.id].glow}"><div class="art">${art(p.id)}</div><div class="tx"><span class="status${p.u?' urg':''}">${p.s}</span><h2>${p.t}</h2><p class="hook">${p.h}</p><span class="cta" style="--c:${PAL[p.id].c}"><span class="cl">${p.cta}</span><span class="cs">${p.cs}</span></span></div></a>`).join(''));
 document.querySelectorAll('.sheet [data-art]').forEach(e=>{e.innerHTML=art(e.dataset.art);e.closest('.shero').style.setProperty('--glow',PAL[e.dataset.art].glow)});
 const tiles=[...document.querySelectorAll('.tile')];
 // resposta imediata ao toque + inclinação sutil (só mouse)
