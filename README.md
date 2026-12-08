@@ -21,3 +21,9 @@ O formulário funciona como no projeto Cartinhas de Natal: o site envia a mensag
 
 Se mudar o Code.gs depois: **Implantar > Gerenciar implantações > editar (lápis) > Versão: Nova versão**, para o link `/exec` continuar o mesmo.
 Limite do Gmail gratuito: 100 e-mails por dia.
+
+## Endereços sem # (ex.: apostoladocotidiano.com.br/oculos)
+
+Cada iniciativa tem um endereço limpo. O GitHub Pages serve `/oculos` a partir de `oculos.html`, que é uma cópia do `index.html` com título, descrição e imagem próprios (para a prévia do link no WhatsApp). O `404.html` mostra a página inicial para endereços que não existem mais.
+
+Depois de qualquer mudança no `index.html`, rode `python3 tools/gerar-paginas.py` para atualizar essas cópias.

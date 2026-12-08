@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta property="og:url" content="https://apostoladocotidiano.com.br/livros">
+<link rel="canonical" href="https://apostoladocotidiano.com.br/livros">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<meta name="description" content="Doe livros católicos para os presos de Charqueadas.">
+<meta property="og:title" content="Livros para os presídios | Apostolado Cotidiano">
+<meta property="og:description" content="Doe livros católicos para os presos de Charqueadas.">
+<meta property="og:image" content="https://apostoladocotidiano.com.br/img/pe-danton-livros.jpg">
+<title>Livros para os presídios | Apostolado Cotidiano</title>
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,600&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* PLANO v3 (frontend-design + web-design-guidelines + apple-design)
+   Assunto: iniciativas católicas de caridade para amigos de todas as idades. Tarefa: escolher uma e agir já.
+   Ideia: "luz na noite". A inicial é um mosaico (bento) de vitrais luminosos sobre um céu noturno; a campanha com meta (óculos) é a maior.
+   O cartão tocado se expande e VIRA a página da iniciativa (continuidade espacial); fechar devolve ao mesmo cartão. No celular, arrasta-se para baixo para fechar.
+   Movimento: molas criticamente amortecidas (damping 1, response .42), interrompíveis; entrada única em cascata; inclinação sutil sob o mouse.
+   Cor: noite #0d0f1c, ouro #f2c14e, vidros rubi/esmeralda/safira/âmbar/violeta. Páginas internas claras (ou escuras, conforme o tema do aparelho).
+   Tipo: Newsreader (títulos, serifa de tamanho óptico) + Atkinson Hyperlegible (leitura fácil).
+   Revisão contra o genérico: nada de cards iguais em fileira (o mosaico tem hierarquia), nada de palavra destacada no título, sem rótulos em caixa-alta. */
+:root{color-scheme:light;--bg:#f7f6fa;--ink:#191726;--soft:#4c4860;--card:#ffffff;--line:#dcd8e5;--tint:#ecebf2;--night:#0d0f1c;--gold:#f2c14e;--goldink:#8a5d00;--vio2:#2b4f9a;--rose:#a8213a;--green:#1d6f46;--wa:#1b8a4b;--ruby:#a8213a;--emerald:#1d6f46;--sapphire:#24539e;--amber:#c98a12;--violet:#4a2f7a;--r:26px}
+:root{--tint:#ecebf2}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent}
+body{background:#fbfaf7;color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;margin:0}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-optical-sizing:auto;font-weight:600;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a,button{touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gut{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.skip{position:absolute;left:-9999px;top:8px;z-index:50;background:#fff;color:#000;padding:8px 14px;border-radius:8px}
+.skip:focus{left:16px}
+/* ---------- inicial ---------- */
+.home{height:100svh;min-height:520px;display:flex;flex-direction:column;color:var(--ink);background:radial-gradient(55% 50% at 8% 0%,rgba(242,193,78,.22),transparent 70%),radial-gradient(50% 60% at 100% 100%,rgba(120,150,230,.18),transparent 70%),#fbfaf7;padding-block:calc(env(safe-area-inset-top,0px) + clamp(14px,3vh,34px)) calc(env(safe-area-inset-bottom,0px) + clamp(12px,2.6vh,30px))}
+.home>.wrap{width:100%;flex:1;display:flex;flex-direction:column;gap:clamp(12px,2.4vh,26px);min-height:0}
+.hd{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 32px}
+.brand{display:flex;align-items:center;gap:9px;font-family:Newsreader,serif;font-weight:600;font-size:19px;color:var(--goldink);width:100%}
+.brand svg{flex:none}
+.hd h1{font-size:clamp(30px,4.4vw,56px);color:var(--ink)}
+.hd p{margin:0;max-width:27em;font-size:clamp(16px,1.4vw,19px);color:var(--soft)}
+.bento{flex:1;min-height:0;display:grid;gap:clamp(10px,1.3vw,18px);grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"d a b" "d a e"}
+.tile{--tx:0deg;--ty:0deg;--s:1;position:relative;display:block;border-radius:var(--r);overflow:hidden;text-decoration:none;color:var(--ink);background:#fff;box-shadow:0 0 0 1px rgba(25,23,38,.08),0 22px 44px -26px rgba(40,30,80,.45);transform:perspective(900px) rotateX(var(--tx)) rotateY(var(--ty)) scale(var(--s));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease;opacity:0;animation:rise .9s cubic-bezier(.16,1,.3,1) forwards;animation-delay:calc(var(--i)*90ms + 120ms)}
+@keyframes rise{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+.tile:hover{box-shadow:0 0 0 1px rgba(25,23,38,.1),0 30px 60px -22px var(--glow)}
+.tile.press{--s:.97;transition:transform .12s ease-out}
+.tile .art{position:absolute;inset:0}
+.tile .art svg{width:100%;height:100%;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.tile:hover .art svg{transform:scale(1.04)}
+.tile .tx{position:absolute;left:10px;right:10px;bottom:10px;padding:clamp(12px,1.4vw,18px) clamp(14px,1.6vw,20px);border-radius:calc(var(--r) - 8px);background:rgba(255,255,255,.86);backdrop-filter:blur(16px) saturate(170%);-webkit-backdrop-filter:blur(16px) saturate(170%);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 8px 24px -14px rgba(25,23,38,.45);display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.tile h2{font-size:clamp(22px,2.1vw,30px);color:var(--ink)}
+.tile .hook{margin:0;font-size:16px;line-height:1.4;color:var(--soft);max-width:26em}
+.status{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;border-radius:99px;padding:3px 12px;white-space:nowrap;background:var(--tint);color:var(--ink);font-variant-numeric:tabular-nums}
+.status.urg{background:var(--gold);border-color:var(--gold);color:#241a05}
+.status.urg::before{content:"";width:8px;height:8px;border-radius:50%;background:#a8213a}
+.tile.soon .art svg{filter:grayscale(.7) brightness(1.05) contrast(.85)}
+.tile.soon .status{background:transparent;box-shadow:0 0 0 1.5px var(--line) inset}
+.t-oculos{grid-area:d}.t-cestas{grid-area:a}.t-livros{grid-area:b}
+.t-contato{grid-area:e;background:linear-gradient(150deg,#fff,#f1eefa);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(14px,1.8vw,24px);gap:8px}
+.t-contato .ic{position:absolute;top:clamp(14px,1.8vw,24px);left:clamp(14px,1.8vw,24px);width:48px;height:48px;border-radius:14px;background:#efe8fb;display:grid;place-items:center;color:var(--violet)}
+.t-contato h2{font-size:clamp(20px,1.9vw,27px)}
+.t-contato p{margin:0;font-size:16px;color:var(--soft);line-height:1.4}
+.cta{align-self:flex-start;display:inline-flex;align-items:center;min-height:38px;margin-top:4px;padding:6px 16px;border-radius:99px;background:var(--c);color:#fff;font-weight:700;font-size:16px;white-space:nowrap;box-shadow:0 8px 18px -10px var(--c);transition:transform .12s ease-out,filter .2s}
+.tile:hover .cta{filter:brightness(1.1)}
+.cta .cs{display:none}
+.tile.soon .cta{background:transparent;color:var(--ink);box-shadow:0 0 0 1.5px var(--line) inset}
+.t-contato .go{font-weight:700;color:var(--violet);font-size:16px}
+@media (hover:hover) and (pointer:fine){.tile{will-change:transform}}
+/* ---------- folha (página da iniciativa) ---------- */
+.scrim{position:fixed;inset:0;z-index:20;background:rgba(40,36,70,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0}
+.sheet{--hbg:color-mix(in srgb,var(--g) 9%,#fff);position:fixed;z-index:21;inset:clamp(12px,3vh,32px) max(24px,calc((100vw - 1160px)/2));border-radius:28px;overflow:hidden;background:var(--bg);color:var(--ink);box-shadow:0 40px 120px -30px rgba(0,0,0,.8)}
+.sheet-in{height:100%;overflow-y:auto;overscroll-behavior:contain;outline:none;scroll-padding-top:80px}
+.sbar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--hbg);transition:background-color .25s}
+.sheet.scrolled .sbar{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 1px 0 var(--line)}
+.grab{display:none}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:46px;padding:6px 16px 6px 10px;border-radius:99px;border:0;background:var(--card);box-shadow:0 0 0 1px var(--line);font:inherit;font-weight:700;font-size:17px;text-decoration:none;color:var(--ink);cursor:pointer;flex:none}
+.back:hover{box-shadow:0 0 0 2px var(--vio2)}
+.back:active{transform:scale(.97)}
+.stitle{font-family:Newsreader,serif;font-weight:600;font-size:19px;opacity:0;transition:opacity .2s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet.scrolled .stitle{opacity:1}
+.shero{--hbg:color-mix(in srgb,var(--g) 9%,#fff);position:relative;min-height:clamp(280px,40vh,400px);display:flex;align-items:flex-end;color:var(--ink);overflow:hidden;background:radial-gradient(50% 80% at 85% 70%,var(--glow,rgba(242,193,78,.25)),transparent 70%),var(--hbg)}
+.shero .art{position:absolute;top:24px;bottom:-8px;right:max(4vw,24px);width:min(32%,300px);border-radius:999px 999px 0 0;overflow:hidden;box-shadow:0 0 0 5px #fff,0 0 0 6px rgba(25,23,38,.1),0 20px 60px -10px var(--glow)}
+.shero .art svg{width:100%;height:100%;display:block}
+.shero::after{content:none}
+.shero .ht{position:relative;z-index:1;width:100%;padding-block:clamp(20px,4vh,48px) clamp(22px,3vw,36px)}
+.shero .ht .wrap{max-width:1060px;padding-right:calc(min(32%,300px) + 32px)}
+.where{display:block;color:var(--g);font-weight:700;font-size:17px;margin-bottom:6px;filter:brightness(.85)}
+.shero h1{font-size:clamp(36px,5.4vw,64px);color:var(--ink)}
+.shero p{margin:10px 0 0;font-size:clamp(18px,1.6vw,21px);max-width:34em;color:var(--soft)}
+.body{padding-block:clamp(24px,3.5vw,44px)}
+.body .wrap{max-width:1060px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:start}
+.side{position:sticky;top:84px;display:grid;gap:16px}
+.side img{width:100%;height:auto;border-radius:16px;display:block;box-shadow:0 0 0 1px var(--line),0 20px 40px -24px rgba(25,23,38,.5)}
+.side figcaption{font-size:15px;color:var(--soft);margin-top:8px}
+.side figure{margin:0}
+.now{position:relative;background:var(--card);border-radius:20px;padding:22px 22px 18px;margin-bottom:8px;box-shadow:0 0 0 1px var(--line),0 18px 40px -30px rgba(25,23,38,.55)}
+.now::before{content:"";position:absolute;left:22px;width:44px;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--g)}
+.now h2{font-size:28px;margin-bottom:6px}
+.now p{margin:0 0 4px}
+h3{font-size:27px;margin:36px 0 10px}
+.lead{font-size:19px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:s;position:relative;padding:3px 0 16px 54px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:38px;height:38px;border-radius:50%;background:var(--g);color:#fff;font-family:Newsreader,serif;font-weight:600;display:grid;place-items:center;font-size:20px}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:42px;bottom:2px;width:2px;background:var(--line)}
+.facts{display:grid;gap:10px;margin:12px 0}
+.fact{background:var(--card);box-shadow:0 0 0 1px var(--line);border-radius:14px;padding:12px 16px;font-size:17px}
+.fact b{display:block;font-size:15px;color:var(--soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 22px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;text-align:center;transition:transform .12s ease-out,filter .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.b-main{background:var(--rose);color:#fff;box-shadow:0 10px 24px -12px var(--rose)}
+.b-main:hover{filter:brightness(1.08)}
+.b-wa{background:var(--wa);color:#fff}
+.b-wa:hover{filter:brightness(1.08)}
+.b-ghost{background:var(--card);box-shadow:0 0 0 1px var(--line);color:var(--ink)}
+.b-ghost:hover{box-shadow:0 0 0 2px var(--vio2)}
+.pix{background:var(--tint);border-radius:16px;padding:16px 18px;margin:12px 0}
+.pix .key{font-family:Newsreader,serif;font-weight:600;font-size:clamp(20px,6vw,36px);white-space:nowrap;color:var(--green);font-variant-numeric:tabular-nums}
+.pix p{margin:2px 0 10px;font-size:16px;color:var(--soft)}
+.items{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none;margin:10px 0}
+.items li{background:var(--tint);border-radius:99px;padding:6px 14px;font-size:16px}
+.addr{background:var(--card);box-shadow:0 0 0 1px var(--line);border-radius:14px;padding:14px 18px;font-style:normal;line-height:1.55}
+.note{font-size:16px;color:var(--soft)}
+.links{display:grid;gap:10px;margin:12px 0}
+.lnk{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);box-shadow:0 0 0 1px var(--line);border-radius:14px;padding:12px 16px;text-decoration:none;transition:box-shadow .2s,transform .12s}
+.lnk:hover{box-shadow:0 0 0 2px var(--vio2)}
+.lnk:active{transform:scale(.985)}
+.lnk b{display:block}
+.lnk span{font-size:16px;color:var(--soft)}
+.lnk i{flex:none;font-style:normal;font-weight:700;color:var(--vio2);white-space:nowrap}
+.coupon{font-family:Newsreader,serif;background:var(--gold);color:#241a05;border-radius:6px;padding:0 8px;font-weight:700;white-space:nowrap}
+.next{padding-block:8px 36px}
+.next .wrap{max-width:1060px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:24px}
+.next p{margin:0;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1c1b28;color:#fff;padding:12px 20px;border-radius:99px;font-weight:700;font-size:16px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60;max-width:calc(100vw - 32px);text-align:center}
+.toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.tile{animation:fade .3s forwards;transition:none}.tile .art svg{transition:none}@keyframes fade{to{opacity:1}}}
+@media (prefers-reduced-transparency:reduce){.sbar{background:var(--bg);backdrop-filter:none}.status,.t-contato{backdrop-filter:none}}
+@media(max-width:1000px){.tile:not(.t-oculos) .hook{display:none}.tile:not(.t-oculos):not(.t-contato) .cta .cl{display:none}.tile:not(.t-oculos):not(.t-contato) .cta .cs{display:inline}}
+@media(max-width:860px){.body .wrap{grid-template-columns:minmax(0,1fr)}.side{position:static}.side img{max-height:40svh;object-fit:cover;object-position:top}}
+@media(max-width:760px){
+ .bento{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1fr);grid-template-areas:"d d" "a b" "a e"}
+ :root{--r:20px}
+ .tile .tx{padding:10px 12px;gap:4px;left:8px;right:8px;bottom:8px}
+ .t-contato{padding:12px 14px}
+ .t-contato .ic{width:40px;height:40px;top:12px;left:14px}
+ .t-contato p{display:none}
+ .tile:not(.t-oculos) .status:not(.urg){display:none}
+ .cta{min-height:34px;padding:4px 12px;font-size:15px;margin-top:2px}
+ .cta .cl{display:none}
+ .cta .cs{display:inline}
+ .t-oculos .hook{display:none}
+ .sheet{inset:calc(env(safe-area-inset-top,0px) + 10px) 0 0 0;border-radius:24px 24px 0 0}
+ .grab{display:block;position:absolute;top:6px;left:50%;width:44px;height:5px;margin-left:-22px;border-radius:9px;background:var(--line)}
+ .sbar{padding-top:16px;touch-action:none}
+ .shero{min-height:250px}
+ .shero .art{position:relative;inset:auto;top:auto;right:auto;bottom:auto;width:100%;height:190px;border-radius:0;box-shadow:none;flex:none}
+ .shero{flex-direction:column;align-items:stretch}
+ .shero .ht .wrap{padding-right:0}
+}
+@media(max-width:560px){.hd p{font-size:16px;line-height:1.45}}
+@media(max-width:760px) and (max-height:700px){.hd p{display:none}}
+@media(max-width:760px) and (max-height:580px){.hd h1{font-size:26px}.tile .hook{display:none}}
+@media(max-width:380px){.tile h2{font-size:20px}.status{font-size:14px;padding:2px 10px}}
+.c-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,28px)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--tint);border-radius:14px;padding:5px;margin-bottom:18px}
+.seg button{font:inherit;font-size:16px;font-weight:700;border:0;border-radius:10px;padding:10px 8px;min-height:48px;background:transparent;color:var(--soft);cursor:pointer;line-height:1.25}
+.seg button[aria-selected=true]{background:var(--vio2);color:#fff}
+.fld{display:block;margin-bottom:16px}
+.fld>span{display:block;font-weight:700;font-size:17px;margin-bottom:6px}
+.fld input,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:11px 14px}
+.fld input:focus,.fld textarea:focus,.ed:focus{outline:2px solid var(--vio2);outline-offset:1px;border-color:transparent}
+.fld .bad,.rte.bad{border-color:var(--rose)!important}
+.rte{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);overflow:hidden}
+.tb{display:flex;flex-wrap:wrap;gap:4px;padding:6px;border-bottom:1px solid var(--line);background:var(--card)}
+.tb button{font:inherit;font-size:14px;min-height:36px;min-width:36px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+.tb button:hover{border-color:var(--vio2)}
+.ed{min-height:200px;max-height:480px;overflow:auto;padding:12px 14px;font-size:16px;overflow-wrap:anywhere}
+.ed:empty::before{content:attr(data-ph);color:var(--soft)}
+.ed img{max-width:100%;height:auto;border-radius:8px;display:block;margin:8px 0}
+.ed h3{font-size:20px;margin:10px 0 4px}
+.drop{display:flex;align-items:center;justify-content:center;min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:10px;text-align:center;font-weight:700;color:var(--soft);cursor:pointer}
+.drop:hover{border-color:var(--vio2);color:var(--ink)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.att{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.att li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:var(--tint);border-radius:10px;padding:6px 6px 6px 12px;font-size:14px}
+.att li span{overflow-wrap:anywhere}
+.att button{font:inherit;font-size:13px;border:0;background:transparent;color:var(--rose);font-weight:800;cursor:pointer;padding:6px 8px}
+.hp{position:absolute;left:-9999px}
+.err{color:var(--rose);font-weight:700;font-size:17px}
+.sent h2{font-size:28px;margin-top:0;color:var(--green)}
+.c-card{border:0;box-shadow:0 0 0 1px var(--line),0 18px 40px -30px rgba(25,23,38,.55)}
+@media(max-width:860px){.c-side{order:0}}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#bento">Ir para as iniciativas</a>
+<main class="home gut" id="v-home">
+  <div class="wrap">
+    <header class="hd">
+      <div class="brand" translate="no"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2v20M5 8h14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>Apostolado Cotidiano</div>
+      <h1>Vamos fazer o bem juntos?</h1>
+      <p>Escolha uma iniciativa e participe do jeito que puder: com uma doação, um presente ou o seu tempo.</p>
+    </header>
+    <nav class="bento" id="bento" aria-label="Iniciativas">
+      <a class="tile t-contato" href="contato" data-id="contato" style="--i:3;--glow:rgba(170,140,230,.5)"><span class="ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M12 9.2c-1-1.4-3.2-.7-2.8.8.3 1.2 2.8 2.6 2.8 2.6s2.5-1.4 2.8-2.6c.4-1.5-1.8-2.2-2.8-.8z" fill="currentColor" stroke="none"/></svg></span><h2>Fale com a gente</h2><p>Conhece outra iniciativa que precisa de ajuda? Indique aqui.</p><span class="cta" style="--c:#4a2f7a"><span class="cl">Indicar ou escrever</span><span class="cs">Escrever</span></span></a>
+    </nav>
+  </div>
+</main>
+<div class="scrim" id="scrim" hidden></div>
+
+<section class="sheet" id="v-cestas" role="dialog" aria-modal="true" aria-labelledby="t-cestas" hidden style="--g:var(--emerald)">
+  <div class="sheet-in" tabindex="-1">
+    <div class="sbar"><span class="grab" aria-hidden="true"></span><a class="back" href="./" data-close><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Iniciativas</a><span class="stitle" aria-hidden="true">Cestas básicas</span></div>
+    <header class="shero"><div class="art" data-art="cestas"></div><div class="ht gut"><div class="wrap"><span class="where">Porto Alegre, Zona Norte</span><h1 id="t-cestas">Cestas básicas</h1><p>A Casa da Vovó e Netinhos, na Zona Norte de Porto Alegre, precisa de ajuda para montar cestas básicas para as famílias que atende.</p></div></div></header>
+    <div class="body gut"><div class="wrap">
+    <div>
+      <div class="now">
+        <h2>Como participar agora</h2>
+        <p>Faça um PIX de qualquer valor. Com ele, a associação compra os alimentos e monta as cestas.</p>
+        <div class="pix">
+          <b>Chave PIX (CNPJ)</b>
+          <div class="key">26.094.727/0001-79</div>
+          <p>Associação Beneficente Casa da Vovó e Netinhos</p>
+          <button class="btn b-main" data-copy="26094727000179" data-msg="Chave PIX copiada. Agora é só colar no app do seu banco.">Copiar chave PIX</button>
+        </div>
+      </div>
+      <p class="lead">Desde 1985, a Casa da Vovó e Netinhos acolhe crianças e idosos em situação de vulnerabilidade, com convivência, reforço escolar, atividades educativas e muito carinho.</p>
+      <h3>O que vai em cada cesta</h3>
+      <ul class="items"><li>Feijão</li><li>Farinha de trigo</li><li>Farinha de milho</li><li>Óleo</li><li>Macarrão</li><li>Açúcar</li><li>Café</li><li>Bolachas</li><li>Leite</li><li>Outros</li></ul>
+      <p class="note">O PIX facilita a logística. Se preferir doar os alimentos, combine com a associação pelas redes sociais.</p>
+      <h3>Conheça a associação</h3>
+      <div class="facts">
+        <div class="fact"><b>Endereço</b>Rua Sete, 160, Vila Valneri Antunes, Bairro Mário Quintana, Porto Alegre</div>
+        <div class="fact"><b>Instagram</b>@casadavovoenetinhos</div>
+        <div class="fact"><b>Facebook</b>Associação Beneficente Casa da Vovó e Netinhos</div>
+      </div>
+      <div class="btns"><a class="btn b-ghost" href="https://www.instagram.com/casadavovoenetinhos/" target="_blank" rel="noopener">Ver no Instagram</a></div>
+    </div>
+    <aside class="side"><figure><img src="img/casa-vovo.jpg" width="900" height="1271" loading="lazy" decoding="async" alt="Cartaz da campanha de cestas básicas da Casa da Vovó e Netinhos"><figcaption>Cartaz oficial da campanha.</figcaption></figure></aside>
+  </div></div>
+    <div class="next gut"><div class="wrap"><p>Quer ajudar de outro jeito?</p><a class="btn b-ghost" href="./" data-close>Ver outras iniciativas</a></div></div>
+  </div>
+</section>
+
+<section class="sheet" id="v-livros" role="dialog" aria-modal="true" aria-labelledby="t-livros" hidden style="--g:var(--sapphire)">
+  <div class="sheet-in" tabindex="-1">
+    <div class="sbar"><span class="grab" aria-hidden="true"></span><a class="back" href="./" data-close><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Iniciativas</a><span class="stitle" aria-hidden="true">Livros para os presídios</span></div>
+    <header class="shero"><div class="art" data-art="livros"></div><div class="ht gut"><div class="wrap"><span class="where">Charqueadas, RS</span><h1 id="t-livros">Livros para os presídios</h1><p>O Pe. Danton leva livros católicos aos presos de Charqueadas. Falta acervo para atender a todos que querem ler.</p></div></div></header>
+    <div class="body gut"><div class="wrap">
+    <div>
+      <div class="now">
+        <h2>Como participar agora</h2>
+        <p>Compre um ou mais livros de espiritualidade católica e mande entregar no endereço do Pe. Danton.</p>
+        <div class="btns"><a class="btn b-main" href="https://cultordelivros.com.br/discount/PDANTON" target="_blank" rel="noopener">Comprar na Cultor de Livros</a><a class="btn b-ghost" href="https://www.amazon.com.br/hz/wishlist/ls/Y0LCZXTUQ6MW?ref_=wl_share" target="_blank" rel="noopener">Ver lista na Amazon</a></div>
+      </div>
+      <p class="lead">O Pe. Danton Gabriel Pereira, pároco da Paróquia Nossa Senhora dos Navegantes, presta assistência religiosa nas unidades prisionais de Charqueadas, a cidade com a maior população carcerária do Rio Grande do Sul: sete casas prisionais e cerca de 6 mil presos.</p>
+      <p>A procura por leitura é real e cresce, em parte porque a Resolução CNJ nº 391/2021 permite reduzir 4 dias de pena por livro lido e resenhado, até 12 livros por ano. O interesse existe. O que falta é acervo: sem livros suficientes, o programa não acontece. Um bom livro pode ser o começo de uma conversão.</p>
+      <h3>Onde comprar</h3>
+      <div class="links">
+        <a class="lnk" href="https://cultordelivros.com.br/discount/PDANTON" target="_blank" rel="noopener"><div><b>Cultor de Livros, com desconto</b><span>Cupom <span class="coupon">PDANTON</span>, já aplicado pelo link</span></div><i>Abrir</i></a>
+        <a class="lnk" href="https://cultordelivros.com.br/colecoes/luzeiros/?mpage=2" target="_blank" rel="noopener"><div><b>Coleção Luzeiros</b><span>Indicada pela editora: livros finos e simples, ideais para o projeto</span></div><i>Abrir</i></a>
+        <a class="lnk" href="https://cultordelivros.com.br/autores/francisco-faus1/?mpage=2" target="_blank" rel="noopener"><div><b>Livros do Pe. Francisco Faus</b><span>Também indicados pela editora</span></div><i>Abrir</i></a>
+        <a class="lnk" href="https://www.amazon.com.br/hz/wishlist/ls/Y0LCZXTUQ6MW?ref_=wl_share" target="_blank" rel="noopener"><div><b>Lista de presentes na Amazon</b><span>Escolha um item e use o endereço abaixo na entrega</span></div><i>Abrir</i></a>
+      </div>
+      <h3>Endereço de entrega</h3>
+      <address class="addr">Igreja Cristo Rei<br>A/C Pe. Danton Gabriel Pereira<br>Av. Cruz de Malta, 1143-1249<br>Bairro Cruz de Malta<br>Charqueadas, RS<br>CEP 96745-000</address>
+      <div class="btns"><button class="btn b-ghost" data-copy="Igreja Cristo Rei, A/C Pe. Danton Gabriel Pereira, Av. Cruz de Malta, 1143-1249, Bairro Cruz de Malta, Charqueadas - RS, CEP 96745-000" data-msg="Endereço copiado.">Copiar endereço</button></div>
+      <h3>Também dá para doar seu tempo</h3>
+      <p>O Pe. Danton procura voluntários com disponibilidade para visitar os presídios e apoiar o apostolado carcerário. Se você sente esse chamado, converse com ele.</p>
+      <div class="btns"><a class="btn b-wa" href="https://wa.me/5551997893715" target="_blank" rel="noopener">Falar com o Pe. Danton</a><a class="btn b-wa" href="https://wa.me/5551992961888" target="_blank" rel="noopener">Falar com a equipe do portal</a></div>
+      <p class="note">Pe. Danton: (51) 99789-3715. Equipe do portal: (51) 99296-1888.</p>
+    </div>
+    <aside class="side"><figure><img src="img/pe-danton-livros.jpg" width="1000" height="800" loading="lazy" decoding="async" alt="Pe. Danton com livros doados sobre uma mesa"><figcaption>Pe. Danton com parte dos livros já doados.</figcaption></figure></aside>
+  </div></div>
+    <div class="next gut"><div class="wrap"><p>Quer ajudar de outro jeito?</p><a class="btn b-ghost" href="./" data-close>Ver outras iniciativas</a></div></div>
+  </div>
+</section>
+
+<section class="sheet" id="v-oculos" role="dialog" aria-modal="true" aria-labelledby="t-oculos" hidden style="--g:var(--amber)">
+  <div class="sheet-in" tabindex="-1">
+    <div class="sbar"><span class="grab" aria-hidden="true"></span><a class="back" href="./" data-close><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Iniciativas</a><span class="stitle" aria-hidden="true">Enxergar para recomeçar</span></div>
+    <header class="shero"><div class="art" data-art="oculos"></div><div class="ht gut"><div class="wrap"><span class="where">Charqueadas, RS · 2ª edição</span><h1 id="t-oculos">Enxergar para recomeçar</h1><p>Óculos para detentos de Charqueadas. Ajude o Pe. Danton a levar óculos a quem precisa.</p></div></div></header>
+    <div class="body gut"><div class="wrap">
+    <div>
+      <div class="now">
+        <h2>Como participar agora</h2>
+        <p>Doe qualquer valor pela Vakinha. Os recursos vão inteiramente para a compra dos óculos.</p>
+        <div class="facts"><div class="fact"><b>Meta da campanha</b><span style="font-variant-numeric:tabular-nums">R$&nbsp;3.200</span></div></div>
+        <div class="btns"><a class="btn b-main" href="https://www.vakinha.com.br/vaquinha/2-edicao-campanha-enxergar-para-recomecar-oculos-para-detentos-charqueadas-rs" target="_blank" rel="noopener">Doar na Vakinha</a><a class="btn b-wa" href="https://wa.me/?text=Ajude%20o%20Pe.%20Danton%20a%20levar%20%C3%B3culos%20aos%20detentos%20de%20Charqueadas%20%28RS%29.%20Doe%20ou%20compartilhe%3A%20https%3A//www.vakinha.com.br/vaquinha/2-edicao-campanha-enxergar-para-recomecar-oculos-para-detentos-charqueadas-rs" target="_blank" rel="noopener">Compartilhar no WhatsApp</a></div>
+      </div>
+      <p class="lead">Em Charqueadas, no Rio Grande do Sul, funciona o maior complexo prisional do estado: 7 casas prisionais e cerca de 6 mil detentos. Há anos, o Pe. Danton, da Igreja Cristo Rei, atravessa esses portões para visitar, escutar e acolher essas pessoas.</p>
+      <p>Foi numa dessas visitas que chegou até ele um pedido bem concreto: óculos.</p>
+      <p>Parece pouco. Mas quem enxerga bem estuda, trabalha nas oficinas, acompanha um curso, preenche um formulário, escreve para a família e cuida da própria saúde. Enxergar é a condição básica de quase tudo o que uma pessoa privada de liberdade pode fazer para preparar o retorno à sociedade, inclusive o estudo e o trabalho, que reduzem a pena.</p>
+      <h3>O que a sua doação constrói</h3>
+      <p>Um par de óculos é um dos gestos de maior alcance por menor custo dentro de um presídio. Não muda a pena de ninguém, mas muda o que a pessoa consegue fazer com o tempo dela. E isso tem efeito direto sobre quem sai preparado e quem sai apenas mais velho.</p>
+      <p>Qualquer valor participa. Cada par entregue é uma pessoa a mais em condições de estudar, trabalhar e recomeçar.</p>
+      <h3>Transparência</h3>
+      <p>Os recursos serão aplicados exclusivamente na compra dos óculos, conforme orçamento levantado pela paróquia, com prestação de contas publicada na Vakinha ao fim da entrega.</p>
+      <h3>Se não puder doar, compartilhe!</h3>
+      <p>Alcançar mais pessoas também faz a campanha andar.</p>
+      <div class="btns"><a class="btn b-wa" href="https://wa.me/?text=Ajude%20o%20Pe.%20Danton%20a%20levar%20%C3%B3culos%20aos%20detentos%20de%20Charqueadas%20%28RS%29.%20Doe%20ou%20compartilhe%3A%20https%3A//www.vakinha.com.br/vaquinha/2-edicao-campanha-enxergar-para-recomecar-oculos-para-detentos-charqueadas-rs" target="_blank" rel="noopener">Enviar no WhatsApp</a><button class="btn b-ghost" data-copy="https://www.vakinha.com.br/vaquinha/2-edicao-campanha-enxergar-para-recomecar-oculos-para-detentos-charqueadas-rs" data-msg="Link da campanha copiado.">Copiar link da campanha</button></div>
+    </div>
+    <aside class="side"><figure><img src="img/oculos.jpg" width="800" height="450" loading="lazy" decoding="async" alt="Pe. Danton diante do presídio, no cartaz da campanha Enxergar para recomeçar, 2ª edição"><figcaption>Cartaz da 2ª edição da campanha.</figcaption></figure></aside>
+  </div></div>
+    <div class="next gut"><div class="wrap"><p>Quer ajudar de outro jeito?</p><a class="btn b-ghost" href="./" data-close>Ver outras iniciativas</a></div></div>
+  </div>
+</section>
+
+<section class="sheet" id="v-contato" role="dialog" aria-modal="true" aria-labelledby="t-contato" hidden style="--g:var(--violet)">
+  <div class="sheet-in" tabindex="-1">
+    <div class="sbar"><span class="grab" aria-hidden="true"></span><a class="back" href="./" data-close><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Iniciativas</a><span class="stitle" aria-hidden="true">Fale com a gente</span></div>
+    <header class="shero"><div class="art" data-art="contato"></div><div class="ht gut"><div class="wrap"><h1 id="t-contato">Fale com a gente</h1><p>Mande uma crítica, um elogio, uma dúvida ou sugestão, ou indique uma iniciativa apostólica que está precisando de ajuda.</p></div></div></header>
+    <div class="body gut contato"><div class="wrap">
+    <div><div class="c-card">
+      <div class="seg" role="tablist" aria-label="Tipo de mensagem">
+        <button type="button" role="tab" id="tab-msg" aria-selected="true" data-mode="msg">Críticas, elogios, dúvidas e sugestões</button>
+        <button type="button" role="tab" id="tab-ini" aria-selected="false" data-mode="ini">Indicar uma iniciativa</button>
+      </div>
+      <div class="sent" id="sent" hidden><h2 tabindex="-1">Mensagem enviada</h2><p>Obrigado por escrever. Responderemos pelo e-mail que você informou.</p><button type="button" class="btn b-ghost" id="again">Enviar outra mensagem</button></div>
+      <form id="cform" novalidate>
+        <input type="text" name="site" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="fld"><span>Nome completo *</span><input id="f-nome" name="Nome" autocomplete="name" required></label>
+        <label class="fld"><span>E-mail *</span><input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" required></label>
+        <label class="fld" data-only="ini"><span>Telefone (WhatsApp) *</span><input id="f-tel" name="Telefone (WhatsApp)" type="tel" inputmode="tel" autocomplete="tel" placeholder="(51) 99999-9999"></label>
+        <label class="fld" data-only="msg"><span>Mensagem *</span><textarea id="f-msg" name="Mensagem" rows="6"></textarea></label>
+        <div class="fld" data-only="ini">
+          <span id="ed-label">Detalhes da iniciativa *</span>
+          <div class="rte">
+            <div class="tb" role="toolbar" aria-label="Formatação">
+              <button type="button" data-cmd="bold" title="Negrito"><b>N</b></button>
+              <button type="button" data-cmd="italic" title="Itálico"><i>I</i></button>
+              <button type="button" data-cmd="underline" title="Sublinhado"><u>S</u></button>
+              <button type="button" data-cmd="formatBlock" data-val="h3" title="Título">T</button>
+              <button type="button" data-cmd="insertUnorderedList" title="Lista">• Lista</button>
+              <button type="button" data-cmd="insertOrderedList" title="Lista numerada">1. Lista</button>
+              <button type="button" data-cmd="link" title="Inserir link">Link</button>
+              <button type="button" data-cmd="image" title="Inserir imagem">Imagem</button>
+              <button type="button" data-cmd="removeFormat" title="Limpar formatação">Limpar</button>
+            </div>
+            <div class="ed" id="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="ed-label" data-ph="Conte quem são, o que fazem, do que precisam, como ajudar, contatos, links…"></div>
+          </div>
+          <input type="file" id="img-pick" accept="image/*" hidden>
+        </div>
+        <div class="fld" data-only="ini">
+          <span>Anexos (opcional)</span>
+          <label class="drop"><input type="file" id="att-pick" multiple>Escolher arquivos (PDF, fotos, documentos)</label>
+          <ul class="att" id="att-list"></ul>
+          <small class="note">Até 10 MB no total, contando as imagens do texto.</small>
+        </div>
+        <p class="err" id="err" role="alert" hidden></p>
+        <button class="btn b-main" type="submit" id="send">Enviar mensagem</button>
+      </form>
+    </div>
+
+    </div>
+<aside class="side c-side"><div class="now"><h2>Como funciona</h2><p>Sua mensagem chega direto à equipe do portal. A resposta vai para o e-mail que você informar.</p><p class="note">Campos com * são obrigatórios.</p></div></aside>
+  </div></div>
+  </div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const PAL={
+ cestas:{bg:['#1d6f46','#186a41','#2a8a57','#135c37','#3a9a63','#0f4f2f'],glow:'rgba(99,201,147,.5)',c:'#1d6f46'},
+ livros:{bg:['#24539e','#1c4588','#2e63b5','#183a75','#3a70c2','#122d5e'],glow:'rgba(120,170,240,.55)',c:'#24539e'},
+ oculos:{bg:['#c98a12','#b37a0c','#d99a25','#a56d08','#e0a93b','#8f5d06'],glow:'rgba(201,138,18,.35)',c:'#c98a12'},
+ contato:{bg:['#4a2f7a','#3b2566','#5a3a8e','#2f1d55','#6a48a0','#24163f'],glow:'rgba(170,140,230,.5)',c:'#4a2f7a'}};
+let uid=0;
+const art=k=>{
+ const P=PAL[k];const id='a'+(uid++);let s=k.length*977+uid*31;const r=()=>(s=s*16807%2147483647)/2147483647;
+ const W=200,H=260,cols=4,rows=5,pts=[];
+ for(let y=0;y<=rows;y++){pts.push([]);for(let x=0;x<=cols;x++){const jx=(x>0&&x<cols)?(r()-.5)*28:0,jy=(y>0&&y<rows)?(r()-.5)*28:0;pts[y].push([x*W/cols+jx,y*H/rows+jy])}}
+ let bg='';for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const a=pts[y][x],b=pts[y][x+1],c=pts[y+1][x+1],d=pts[y+1][x];const f=()=>P.bg[Math.floor(r()*P.bg.length)];
+  if(r()>.5){bg+=`<polygon points="${a} ${b} ${c}" fill="${f()}"/><polygon points="${a} ${c} ${d}" fill="${f()}"/>`}else{bg+=`<polygon points="${a} ${b} ${d}" fill="${f()}"/><polygon points="${b} ${c} ${d}" fill="${f()}"/>`}}
+ const rays=(cx,cy,n,R,c1,c2,o1=.55,o2=.3)=>{let g='';for(let i=0;i<n;i++){const a1=i/n*Math.PI*2,a2=(i+.5)/n*Math.PI*2;g+=`<polygon points="${cx},${cy} ${(cx+Math.cos(a1)*R).toFixed(1)},${(cy+Math.sin(a1)*R).toFixed(1)} ${(cx+Math.cos(a2)*R).toFixed(1)},${(cy+Math.sin(a2)*R).toFixed(1)}" fill="${i%2?c2:c1}" fill-opacity="${i%2?o2:o1}"/>`}return g};
+ const star=(cx,cy,R,ri,n=8)=>{let p=[];for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2-Math.PI/2,rr=i%2?ri:R;p.push((cx+Math.cos(a)*rr).toFixed(1)+','+(cy+Math.sin(a)*rr).toFixed(1))}return p.join(' ')};
+ let sub='';
+ if(k==='cestas'){
+  sub=rays(100,92,14,150,'#f6d77a','#e9c25a',.45,.22)+`<circle cx="100" cy="92" r="40" fill="#f6d77a"/>`
+  +[[64,176,52,74,-12],[78,172,74,70,-4],[136,176,148,74,12],[122,172,126,70,4]].map(([x1,y1,x2,y2])=>{let g=`<path d="M${x1} ${y1} L${x2} ${y2}" fill="none" stroke-width="3"/>`;for(let t=.55;t<1;t+=.11){const x=x1+(x2-x1)*t,y=y1+(y2-y1)*t;g+=`<ellipse cx="${(x-5).toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="8" fill="#f2c14e" transform="rotate(-25 ${(x-5).toFixed(1)} ${y.toFixed(1)})"/><ellipse cx="${(x+5).toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="8" fill="#e8b23a" transform="rotate(25 ${(x+5).toFixed(1)} ${y.toFixed(1)})"/>`}return g}).join('')
+  +`<path d="M58 170 Q100 108 142 170" fill="none" stroke-width="10"/><path d="M58 170 Q100 108 142 170" fill="none" stroke="#c98a3a" stroke-width="5"/>`
+  +`<ellipse cx="84" cy="166" rx="28" ry="15" fill="#e0a85a"/><ellipse cx="118" cy="162" rx="26" ry="14" fill="#d1913f"/><path d="M74 160l6 10M86 158l6 10M110 156l6 10M122 155l6 10" fill="none" stroke-width="2.5"/>`
+  +`<path d="M36 172 H164 L150 238 H50 Z" fill="#a8652a"/><path d="M40 192 H160 M44 214 H156" fill="none" stroke-width="3"/><path d="M76 172 L72 238 M100 172 V238 M124 172 L128 238" fill="none" stroke-width="3"/>`;
+ }else if(k==='livros'){
+  sub=rays(100,78,18,160,'#f7e3a1','#f3c95c',.5,.25)
+  +`<path d="M93 30 H107 V58 H128 V72 H107 V128 H93 V72 H72 V58 H93 Z" fill="url(#g${id})"/>`
+  +`<path d="M100 170 Q68 150 30 160 V226 Q68 216 100 236 Z" fill="#f6efe0"/><path d="M100 170 Q132 150 170 160 V226 Q132 216 100 236 Z" fill="#ece2cc"/>`
+  +`<path d="M42 176 Q68 168 90 180 M42 192 Q68 184 90 196 M42 208 Q68 200 90 212 M110 180 Q132 168 158 176 M110 196 Q132 184 158 192 M110 212 Q132 200 158 208" fill="none" stroke-width="2"/>`;
+ }else if(k==='oculos'){
+  sub=rays(100,80,12,150,'#fff1c9','#f7dc8f',.45,.2)
+  +`<path d="M100 58 C108 70 108 82 100 88 C92 82 92 70 100 58Z" fill="#fff3c4"/><rect x="93" y="88" width="14" height="34" fill="#f4ead6"/>`
+  +`<circle cx="66" cy="168" r="32" fill="#cfe6f5" fill-opacity=".92"/><circle cx="134" cy="168" r="32" fill="#cfe6f5" fill-opacity=".92"/>`
+  +`<path d="M98 164 Q100 156 102 164" fill="none" stroke-width="6"/><path d="M34 160 L16 140 M166 160 L184 140" fill="none" stroke-width="6"/>`
+  +`<path d="M52 154 Q60 146 70 148 M120 154 Q128 146 138 148" fill="none" stroke="#fff" stroke-width="3"/>`;
+ }else{
+  sub=rays(100,90,14,150,'#e6dcff','#cdb8f5',.4,.2)
+  +`<path d="M44 150 Q80 112 128 120 L168 98 L152 128 Q164 160 118 176 Q78 186 44 150 Z" fill="#f7f4ff"/><path d="M92 128 Q102 74 146 60 Q136 110 116 134 Z" fill="#e6defa"/><circle cx="150" cy="112" r="3" fill="#1a1524" stroke="none"/>`
+  +`<path d="M160 124 Q178 140 186 162" fill="none" stroke-width="3"/>`+[[170,134,30],[178,148,50],[184,162,70]].map(([x,y,a])=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="9" fill="#63c993" transform="rotate(${a} ${x} ${y})"/>`).join('');
+ }
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1b0"/><stop offset="1" stop-color="#e0a526"/></linearGradient>
+<radialGradient id="l${id}" cx=".5" cy=".18" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".5" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient>
+<filter id="n${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="${uid}"/><feColorMatrix values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .11 0"/></filter></defs>
+<g stroke="#1a1524" stroke-width="2.6" stroke-linejoin="round">${bg}</g>
+<g stroke="#1a1524" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">${sub}</g>
+<rect width="${W}" height="${H}" fill="url(#l${id})"/><rect width="${W}" height="${H}" filter="url(#n${id})"/>
+</svg>`};
+
+const $=s=>document.querySelector(s);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ---------- mosaico ----------
+const T=[
+ {id:'oculos',t:'Óculos para detentos',h:'Ajude o Pe. Danton a levar óculos aos presos de Charqueadas.',s:'2ª edição',cta:'Quero doar',cs:'Doar'},
+ {id:'cestas',t:'Cestas básicas',h:'Ajude a Casa da Vovó e Netinhos a alimentar famílias com um PIX.',s:'Aberta',cta:'Quero doar',cs:'Doar'},
+ {id:'livros',t:'Livros nos presídios',h:'Doe livros católicos para os presos de Charqueadas.',s:'Aberta',cta:'Quero doar um livro',cs:'Doar livro'}];
+const bento=$('#bento');
+bento.insertAdjacentHTML('afterbegin',T.map((p,i)=>`<a class="tile t-${p.id}${p.soon?' soon':''}" href="${p.id}" data-id="${p.id}" style="--i:${i};--glow:${PAL[p.id].glow}"><div class="art">${art(p.id)}</div><div class="tx"><span class="status${p.u?' urg':''}">${p.s}</span><h2>${p.t}</h2><p class="hook">${p.h}</p><span class="cta" style="--c:${PAL[p.id].c}"><span class="cl">${p.cta}</span><span class="cs">${p.cs}</span></span></div></a>`).join(''));
+document.querySelectorAll('.sheet [data-art]').forEach(e=>{e.innerHTML=art(e.dataset.art);e.closest('.shero').style.setProperty('--glow',PAL[e.dataset.art].glow)});
+const tiles=[...document.querySelectorAll('.tile')];
+// resposta imediata ao toque + inclinação sutil (só mouse)
+tiles.forEach(t=>{
+ t.addEventListener('pointerdown',()=>t.classList.add('press'));
+ ['pointerup','pointerleave','pointercancel'].forEach(ev=>t.addEventListener(ev,()=>t.classList.remove('press')));
+ if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+  t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.setProperty('--ty',(x*5).toFixed(2)+'deg');t.style.setProperty('--tx',(-y*5).toFixed(2)+'deg')});
+  t.addEventListener('pointerleave',()=>{t.style.setProperty('--ty','0deg');t.style.setProperty('--tx','0deg')});
+ }});
+// ---------- mola (damping ratio + response, ao estilo Apple) ----------
+const spring=(st,target,{damping=1,response=.42,velocity},onUpdate,onDone)=>{
+ cancelAnimationFrame(st.raf);st.target=target;if(velocity!==undefined)st.v=velocity;
+ const k=(2*Math.PI/response)**2,c=4*Math.PI*damping/response;let last=performance.now();
+ const step=t=>{let dt=Math.min(.064,(t-last)/1000);last=t;
+  while(dt>0){const h=Math.min(dt,1/240);const a=-k*(st.x-st.target)-c*st.v;st.v+=a*h;st.x+=st.v*h;dt-=h}
+  if(Math.abs(st.x-st.target)<.0008&&Math.abs(st.v)<.01){st.x=st.target;st.v=0;onUpdate(st.x);onDone&&onDone();return}
+  onUpdate(st.x);st.raf=requestAnimationFrame(step)};
+ st.raf=requestAnimationFrame(step)};
+// ---------- abrir / fechar ----------
+const scrim=$('#scrim'),home=$('#v-home');
+let cur=null,openedHere=false;const st={x:0,v:0,raf:0};
+const geom=(sheet,tile)=>{const S=sheet.getBoundingClientRect();if(!tile)return null;const R=tile.getBoundingClientRect();return{dx:R.left-S.left,dy:R.top-S.top,cr:S.width-R.width,cb:S.height-R.height,r0:parseFloat(getComputedStyle(tile).borderRadius)||20,r1:parseFloat(getComputedStyle(sheet).borderTopLeftRadius)||24}};
+const paint=(sheet,g,p)=>{const q=1-p;scrim.style.opacity=Math.max(0,Math.min(1,p));
+ if(g){sheet.style.transform=`translate(${(g.dx*q).toFixed(1)}px,${(g.dy*q).toFixed(1)}px)`;sheet.style.clipPath=`inset(0 ${(g.cr*q).toFixed(1)}px ${(g.cb*q).toFixed(1)}px 0 round ${(g.r0*q+g.r1*p).toFixed(1)}px)`;
+  sheet.querySelector('.sheet-in').style.opacity=Math.min(1,Math.max(.15,p*1.4))}
+ else{sheet.style.transform=`translateY(${(q*100).toFixed(2)}%)`;sheet.style.clipPath=''}};
+const clean=s=>{s.style.transform='';s.style.clipPath='';s.querySelector('.sheet-in').style.opacity=''};
+const open=(id,animate)=>{
+ const sheet=document.getElementById('v-'+id);if(!sheet)return;
+ if(cur&&cur!==sheet){cur.hidden=true;clean(cur)}
+ cur=sheet;sheet.hidden=false;scrim.hidden=false;home.inert=true;document.body.style.overflow='hidden';
+ sheet.querySelector('.sheet-in').scrollTop=0;sheet.classList.remove('scrolled');
+ document.title=sheet.querySelector('h1').textContent+' | Apostolado Cotidiano';
+ const tile=document.querySelector(`.tile[data-id="${id}"]`);
+ if(!animate||reduce){cancelAnimationFrame(st.raf);st.x=1;st.v=0;clean(sheet);scrim.style.opacity=1;sheet.querySelector('.sheet-in').focus({preventScroll:true});return}
+ const g=geom(sheet,tile);st.x=Math.min(st.x,1);if(st.x>=1)st.x=0;
+ paint(sheet,g,st.x);
+ spring(st,1,{damping:1,response:.42},p=>paint(sheet,g,p),()=>{clean(sheet);sheet.querySelector('.sheet-in').focus({preventScroll:true})});
+};
+const close=(how)=>{
+ if(!cur)return;const sheet=cur,id=sheet.id.slice(2);const tile=document.querySelector(`.tile[data-id="${id}"]`);
+ const done=()=>{sheet.hidden=true;scrim.hidden=true;clean(sheet);home.inert=false;document.body.style.overflow='';cur=null;st.x=0;st.v=0;document.title='Apostolado Cotidiano';(tile||document.querySelector('.tile'))?.focus({preventScroll:true})};
+ if(reduce){done();return}
+ if(how&&how.drag){spring(st,0,{damping:1,response:.32,velocity:how.v},p=>paint(sheet,null,p),done);return}
+ const g=geom(sheet,tile);
+ spring(st,0,{damping:1,response:.38},p=>paint(sheet,g,p),done);
+};
+// ---------- endereços limpos, sem # (ex.: apostoladocotidiano.com.br/oculos) ----------
+const IDS=[...document.querySelectorAll('.sheet')].map(s=>s.id.slice(2));
+const segs=location.pathname.split('/');let last=segs.pop();if(last==='')last=segs.pop()??'';
+const BASE=(IDS.includes(last)?segs.join('/'):location.pathname.replace(/[^/]*$/,'').replace(/\/$/,''))+'/';
+// em prévias sem origem (sandbox, arquivo local) o histórico pode falhar: guarda a iniciativa aberta em memória
+let vid=null;const setURL=(u,r)=>{try{history[r?'replaceState':'pushState'](null,'',u);return true}catch(x){return false}};
+const pathId=()=>{if(vid!==null)return vid;const p=location.pathname.slice(BASE.length).replace(/\/$/,'');return IDS.includes(p)?p:''};
+// links antigos com # (#oculos) viram o endereço limpo
+{const h=location.hash.slice(1);if(IDS.includes(h)){if(!setURL(BASE+h,1))vid=h}else if(location.hash)setURL(location.pathname+location.search,1)}
+{const id=pathId();if(vid===null&&location.pathname!==BASE+id)setURL(BASE+id+location.search,1)}
+const route=e=>{const id=pathId();
+ if(id){open(id,!!e&&!!document.querySelector(`.tile[data-id="${id}"]`))}
+ else if(cur)close(window.__drag);window.__drag=null};
+addEventListener('popstate',route);
+const go=id=>{if(setURL(BASE+id))vid=null;else vid=id;route(true)};
+tiles.forEach(t=>t.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;e.preventDefault();go(t.dataset.id);openedHere=vid===null}));
+const goHome=()=>{if(openedHere){openedHere=false;history.back()}else{if(setURL(BASE))vid=null;else vid='';route(true)}};
+document.querySelectorAll('[data-close]').forEach(b=>{b.href=BASE;b.addEventListener('click',e=>{e.preventDefault();goHome()})});
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();const t=document.querySelector('.tile');t&&t.focus()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&cur)goHome()});
+document.querySelectorAll('.sheet-in').forEach(si=>si.addEventListener('scroll',()=>si.parentElement.classList.toggle('scrolled',si.scrollTop>120),{passive:true}));
+// ---------- arrastar para fechar (celular) ----------
+const project=(v,d=.998)=>(v/1000)*d/(1-d);
+const rubber=(o,dim,c=.55)=>(o*dim*c)/(dim+c*Math.abs(o));
+document.querySelectorAll('.sheet').forEach(sheet=>{
+ const bar=sheet.querySelector('.sbar');let y0=null,hist=[],H=1;
+ bar.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'||e.target.closest('a,button'))return;y0=e.clientY;hist=[[e.clientY,e.timeStamp]];H=sheet.getBoundingClientRect().height;cancelAnimationFrame(st.raf);try{bar.setPointerCapture(e.pointerId)}catch(x){}});
+ bar.addEventListener('pointermove',e=>{if(y0===null)return;const dy=e.clientY-y0;hist.push([e.clientY,e.timeStamp]);if(hist.length>6)hist.shift();
+  const off=dy>0?dy:rubber(dy,H);sheet.style.transform=`translateY(${off}px)`;scrim.style.opacity=Math.max(0,1-Math.max(0,dy)/H)});
+ const end=e=>{if(y0===null)return;const dy=e.clientY-y0;y0=null;const [a,b]=[hist[0],hist[hist.length-1]];const v=b&&a&&b[1]>a[1]?(b[0]-a[0])/((b[1]-a[1])/1000):0;
+  const proj=dy+project(v);st.x=1-Math.max(0,dy)/H;
+  if(proj>H*.35){window.__drag={drag:true,v:-v/H};goHome()}
+  else spring(st,1,{damping:1,response:.3,velocity:-v/H},p=>paint(sheet,null,p),()=>clean(sheet))};
+ bar.addEventListener('pointerup',end);bar.addEventListener('pointercancel',end);
+});
+route();
+// ---------- copiar ----------
+const toast=$('#toast');let tt;
+const show=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2600)};
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);show(b.dataset.msg)}catch(e){show('Não foi possível copiar. Selecione o texto e copie manualmente.')}}));
+}
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const form=$('cform'),ed=$('ed'),err=$('err');
+let mode='msg';const files=[];
+const setMode=m=>{mode=m;
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-selected',b.dataset.mode===m));
+ document.querySelectorAll('[data-only]').forEach(el=>el.hidden=el.dataset.only!==m);
+ err.hidden=true;document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'))};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+setMode('msg');
+// editor
+const exec=(c,v)=>{ed.focus();document.execCommand(c,false,v)};
+let saved=null;
+const save=()=>{const s=getSelection();if(s.rangeCount&&ed.contains(s.anchorNode))saved=s.getRangeAt(0).cloneRange()};
+ed.addEventListener('keyup',save);ed.addEventListener('mouseup',save);ed.addEventListener('blur',save);
+const restore=()=>{ed.focus();if(saved){const s=getSelection();s.removeAllRanges();s.addRange(saved)}};
+document.querySelectorAll('.tb button').forEach(b=>b.addEventListener('mousedown',e=>e.preventDefault()));
+document.querySelectorAll('.tb button').forEach(b=>b.addEventListener('click',()=>{
+ const c=b.dataset.cmd;
+ if(c==='image'){save();$('img-pick').click();return}
+ if(c==='link'){save();const u=window.prompt('Endereço do link (https://...)');if(u){restore();exec('createLink',/^https?:\/\//.test(u)?u:'https://'+u)}return}
+ if(c==='formatBlock'){restore();exec('formatBlock',document.queryCommandValue('formatBlock')==='h3'?'p':'h3');return}
+ restore();exec(c,b.dataset.val)}));
+const shrink=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>{const im=new Image();im.onerror=()=>ok(r.result);im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height));if(k===1&&f.size<800e3)return ok(r.result);const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(f)});
+const addImg=async f=>{if(!f||!/^image\//.test(f.type))return;const src=await shrink(f);restore();exec('insertHTML','<img src="'+src+'" alt=""><p><br></p>');save()};
+$('img-pick').addEventListener('change',e=>{addImg(e.target.files[0]);e.target.value=''});
+ed.addEventListener('paste',e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it){e.preventDefault();save();addImg(it.getAsFile())}});
+ed.addEventListener('drop',e=>{const f=[...(e.dataTransfer?.files||[])].filter(x=>x.type.startsWith('image/'));if(f.length){e.preventDefault();save();f.forEach(addImg)}});
+// attachments
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kb=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1e3))+' KB';
+const drawAtt=()=>{$('att-list').innerHTML=files.map((f,i)=>`<li><span>${esc(f.name)} · ${kb(f.size)}</span><button type="button" data-i="${i}">Remover</button></li>`).join('')};
+$('att-pick').addEventListener('change',e=>{files.push(...e.target.files);e.target.value='';drawAtt()});
+$('att-list').addEventListener('click',e=>{const i=e.target.dataset?.i;if(i!==undefined){files.splice(+i,1);drawAtt()}});
+// submit (Google Apps Script, como no projeto Cartinhas: envia sem sair da página)
+const API_URL='';
+const fail=(m,el)=>{err.textContent=m;err.hidden=false;if(el){el.classList.add('bad');(el.focus?el:ed).focus()}return false};
+const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onerror=no;r.onload=()=>ok(String(r.result).split(',')[1]||'');r.readAsDataURL(f)});
+const showSent=()=>{form.hidden=true;document.querySelector('.seg').hidden=true;$('sent').hidden=false;$('sent').querySelector('h2').focus?.()};
+let busy=false;
+form.addEventListener('submit',async e=>{
+ e.preventDefault();if(busy)return;
+ document.querySelectorAll('.bad').forEach(x=>x.classList.remove('bad'));err.hidden=true;
+ const nome=$('f-nome'),email=$('f-email');
+ if(nome.value.trim().split(/\s+/).length<2)return fail('Informe seu nome completo.',nome);
+ if(!/^\S+@\S+\.\S+$/.test(email.value.trim()))return fail('Informe um e-mail válido.',email);
+ const d={tipo:mode,nome:nome.value.trim(),email:email.value.trim(),site:form.querySelector('.hp').value};
+ if(mode==='msg'){
+  if(!$('f-msg').value.trim())return fail('Escreva sua mensagem.',$('f-msg'));
+  d.mensagem=$('f-msg').value.trim();
+ }else{
+  const tel=$('f-tel');
+  if(tel.value.replace(/\D/g,'').length<10)return fail('Informe um telefone (WhatsApp) com DDD.',tel);
+  const imgs=[...ed.querySelectorAll('img')];
+  if(!ed.innerText.trim()&&!imgs.length){ed.parentElement.classList.add('bad');ed.focus();return fail('Conte os detalhes da iniciativa.')}
+  const total=files.reduce((s,f)=>s+f.size,0)+imgs.reduce((s,im)=>s+im.src.length*.75,0);
+  if(total>10e6)return fail('Os anexos e imagens somam '+kb(total)+'. O limite é 10 MB: remova ou reduza algum arquivo.');
+  d.telefone=tel.value.trim();
+  const clone=ed.cloneNode(true);d.imagens=[];
+  [...clone.querySelectorAll('img')].forEach((im,i)=>{const [h,b]=im.src.split(',');d.imagens.push({tipo:(h.match(/:(.*?);/)||[])[1]||'image/jpeg',base64:b||'',nome:'imagem-'+(i+1)+'.jpg'});im.setAttribute('src','cid:img'+i)});
+  d.detalhesHtml=clone.innerHTML;d.detalhesTexto=ed.innerText.trim();
+  d.anexos=await Promise.all(files.map(async f=>({nome:f.name,tipo:f.type,base64:await b64(f)})));
+ }
+ if(!API_URL)return fail('O envio pelo site está sendo configurado. Enquanto isso, fale com a equipe pelo WhatsApp (51) 99296-1888.');
+ busy=true;const btn=$('send');btn.disabled=true;btn.textContent='Enviando…';
+ try{
+  const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const j=await r.json();
+  if(!j.ok){fail(j.erro||'Não foi possível enviar. Tente de novo em alguns minutos.')}
+  else{form.reset();ed.innerHTML='';files.length=0;drawAtt();showSent()}
+ }catch(x){fail('Não foi possível enviar. Verifique sua internet e tente de novo.')}
+ finally{busy=false;btn.disabled=false;btn.textContent='Enviar mensagem'}
+});
+$('again').addEventListener('click',()=>{form.hidden=false;document.querySelector('.seg').hidden=false;$('sent').hidden=true;setMode(mode);$('f-nome').focus()});
+}
+</script>
+</body>
+</html>
+
