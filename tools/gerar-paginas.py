@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Gera as páginas de endereço limpo (ex.: /oculos) a partir do index.html.
+"""Gera as páginas de endereço limpo (ex.: /cestas) a partir do index.html.
 
-O GitHub Pages serve /oculos a partir de oculos.html, sem # no endereço.
+O GitHub Pages serve /cestas a partir de cestas.html, sem # no endereço.
 Cada página é uma cópia do index.html com título e descrição próprios
 (para a prévia do link no WhatsApp); o script do site abre a iniciativa
 certa pelo endereço. Rode sempre que mudar o index.html:
@@ -32,7 +32,7 @@ def page(title, desc, url, base=False, img=None):
         extra = '<base href="/">\n' + extra
     return out.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + extra, 1)
 
-IMGS = {'oculos': 'oculos.jpg', 'cestas': 'casa-vovo.jpg', 'livros': 'pe-danton-livros.jpg'}
+IMGS = {'cestas': 'casa-vovo.jpg', 'livros': 'pe-danton-livros.jpg'}
 ids = re.findall(r'<section class="sheet" id="v-([a-z]+)"', src)
 for i in ids:
     h1 = re.search(rf'<h1 id="t-{i}">([^<]*)</h1>', src).group(1)
